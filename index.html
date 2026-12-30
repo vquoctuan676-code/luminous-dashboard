@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUMINOUS — Dashboard Tiến Độ KPI & Doanh Thu 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b1220; --card: #131e33; --border: rgba(255,255,255,0.08);
+      --text: #f1f5f9; --muted: #94a3b8;
+      --gold: #f59e0b; --green: #10b981; --blue: #3b82f6; --purple: #8b5cf6; --cyan: #06b6d4; --red: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 55%);
+      color: var(--text); min-height: 100vh; padding: 18px 14px 48px;
+    }
+    .container { max-width: 1480px; margin: 0 auto; }
+    .topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+      background: linear-gradient(135deg, rgba(19,30,51,0.96), rgba(30,41,59,0.92));
+      border: 1px solid var(--border); border-radius: 18px; padding: 16px 22px; margin-bottom: 18px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+    }
+    .brand h1 { font-size: 19px; font-weight: 800; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .badge-live {
+      font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      background: rgba(16,185,129,0.16); color: #34d399; border: 1px solid rgba(16,185,129,0.35);
+    }
+    .brand p { color: var(--muted); font-size: 12.5px; margin-top: 4px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 9px; }
+    .btn {
+      cursor: pointer; border: none; border-radius: 10px; padding: 9px 14px;
+      font-family: inherit; font-size: 12.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;
+      transition: all .18s; text-decoration: none;
+    }
+    .btn-primary { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(37,99,235,0.4); }
+    .btn-outline { background: rgba(255,255,255,0.06); color: #e2e8f0; border: 1px solid var(--border); }
+    .btn-outline:hover { background: rgba(255,255,255,0.12); }
+
+    .tabs {
+      display: inline-flex; flex-wrap: wrap; background: var(--card); border: 1px solid var(--border);
+      padding: 5px; border-radius: 14px; margin-bottom: 18px; gap: 6px;
+    }
+    .tab-btn {
+      cursor: pointer; border: none; background: transparent; color: var(--muted);
+      padding: 10px 18px; border-radius: 10px; font-family: inherit; font-size: 13px; font-weight: 700; transition: all .18s;
+    }
+    .tab-btn.active { background: linear-gradient(135deg, #f59e0b, #d97706); color: #0b1220; box-shadow: 0 4px 14px rgba(245,158,11,0.35); }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 13px; margin-bottom: 18px; }
+    .kpi-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 15px 17px; }
+    .kpi-card .label { font-size: 11.5px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
+    .kpi-card .val { font-size: 23px; font-weight: 800; margin: 6px 0 4px; color: #fff; }
+    .kpi-card .sub { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .pct-pill { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+    .pct-good { background: rgba(16,185,129,0.18); color: #34d399; }
+    .pct-warn { background: rgba(245,158,11,0.18); color: #fbbf24; }
+    .pct-low  { background: rgba(239,68,68,0.18); color: #f87171; }
+    .prog-track { height: 7px; background: rgba(255,255,255,0.08); border-radius: 999px; margin-top: 9px; overflow: hidden; }
+    .prog-fill { height: 100%; border-radius: 999px; transition: width .5s ease; }
+
+    .charts-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 15px; margin-bottom: 18px; }
+    @media (max-width: 900px) { .charts-grid { grid-template-columns: 1fr; } }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 17px 19px; }
+    .panel-title { font-size: 14.5px; font-weight: 700; margin-bottom: 13px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-bottom: 13px; }
+    .pill {
+      cursor: pointer; border: 1px solid var(--border); background: rgba(255,255,255,0.04); color: #cbd5e1;
+      padding: 6px 12px; border-radius: 999px; font-family: inherit; font-size: 12px; font-weight: 600;
+    }
+    .pill.active { background: #2563eb; border-color: #2563eb; color: #fff; }
+    .search-box {
+      margin-left: auto; background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+      color: #fff; padding: 7px 12px; border-radius: 10px; font-family: inherit; font-size: 12.5px; min-width: 210px;
+    }
+    .search-box::placeholder { color: #64748b; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th {
+      text-align: left; padding: 10px 8px; color: #94a3b8; font-size: 11px; font-weight: 700;
+      text-transform: uppercase; border-bottom: 1px solid var(--border); white-space: nowrap;
+    }
+    td { padding: 10px 8px; border-bottom: 1px solid rgba(255,255,255,0.05); vertical-align: middle; }
+    tr:hover td { background: rgba(255,255,255,0.025); }
+    .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .link-btn {
+      display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px; border-radius: 7px;
+      background: rgba(59,130,246,0.16); color: #60a5fa; text-decoration: none; font-weight: 600; font-size: 11.5px;
+      border: 1px solid rgba(59,130,246,0.3); white-space: nowrap;
+    }
+    .link-btn:hover { background: #2563eb; color: #fff; }
+    .mini-bar { width: 54px; height: 6px; background: rgba(255,255,255,0.1); border-radius: 999px; overflow: hidden; display: inline-block; vertical-align: middle; margin-right: 5px; }
+    .mini-fill { height: 100%; border-radius: 999px; }
+    .chip { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+    .chip-ok   { background: rgba(16,185,129,0.18); color: #34d399; }
+    .chip-work { background: rgba(245,158,11,0.18); color: #fbbf24; }
+    .chip-wait { background: rgba(148,163,184,0.14); color: #94a3b8; }
+    .muted { color: #64748b; font-size: 11.5px; }
+    .sun { color: #fbbf24; }
+    .footer { text-align: center; color: #64748b; font-size: 12px; margin-top: 22px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">
+        <h1>✨ LUMINOUS KPI DASHBOARD <span class="badge-live" id="syncBadge">● Dữ liệu chuẩn 100%</span></h1>
+        <p>Theo dõi tiến độ Sản xuất Ảnh/Video, KPI View, Kênh đăng, Link bài & Doanh thu 12 Tỷ — Đồng bộ Live từ Google Sheets</p>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" onclick="refreshFromSheet()">🔄 Làm mới từ Sheet</button>
+        <a class="btn btn-outline" href="https://docs.google.com/spreadsheets/d/1jjv4OElEfaKOnFXLMBy6ofpU1gmPd-4x6t2cBm9MFRg/edit" target="_blank">📊 Mở Google Sheet</a>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" id="tabJan" onclick="switchMode('jan')">🚀 Kế hoạch Tháng 1/2027 (Mục tiêu 12 Tỷ — 30 mã)</button>
+      <button class="tab-btn" id="tabDec" onclick="switchMode('dec')">🔥 Đợt 21–31/12/2026 (Mục tiêu 600 Triệu)</button>
+    </div>
+
+    <div class="kpi-grid" id="kpiGrid"></div>
+
+    <div class="charts-grid">
+      <div class="panel">
+        <div class="panel-title"><span id="chart1Title"></span></div>
+        <div style="height:260px;"><canvas id="chart1"></canvas></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title"><span id="chart2Title"></span></div>
+        <div style="height:260px;"><canvas id="chart2"></canvas></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title"><span id="tableTitle"></span></div>
+      <div class="filters" id="filterBar"></div>
+      <div class="table-wrap">
+        <table>
+          <thead id="tableHead"></thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="footer">Hệ thống Dashboard Báo Cáo Tiến Độ LUMINOUS • Tự động đồng bộ 24/7</div>
+  </div>
+
+<script>
+const SHEET_ID = "1jjv4OElEfaKOnFXLMBy6ofpU1gmPd-4x6t2cBm9MFRg";
+const STATE = {
+  mode: 'jan',
+  filter: 'ALL',
+  search: '',
+  jan: [{"date":"01/01/2027 (T6)","stt":1,"group":"Màu nhuộm","product":"ORANGE","desc":"1 video kỹ thuật  + 1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":1,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":700000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok / Reels","kpiView":0,"actualView":0,"note":""},{"date":"02/01/2027 (T7)","stt":2,"group":"Màu nhuộm","product":"RED","desc":"1 video kỹ thuật  + 1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":1,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":350000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok / Reels","kpiView":0,"actualView":0,"note":""},{"date":"03/01/2027 (CN)","stt":3,"group":"Màu nhuộm","product":"7.75","desc":"1 video kỹ thuật  + 1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":1,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":600000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok / Reels","kpiView":0,"actualView":0,"note":""},{"date":"04/01/2027 (T2)","stt":4,"group":"Màu nhuộm","product":"15VT","desc":"1 video kỹ thuật  + 1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":1,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":400000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok / Reels","kpiView":0,"actualView":0,"note":""},{"date":"05/01/2027 (T3)","stt":5,"group":"Màu nhuộm","product":"t744","desc":"1 video kỹ thuật  + 1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":1,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":250000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok / Reels","kpiView":0,"actualView":0,"note":""},{"date":"06/01/2027 (T4)","stt":6,"group":"Uốn","product":"Uốn số 0 (Tóc khỏe)","desc":"1 video (1 video kỹ thuật làm trên mẫu + video light + ảnh mẫu","imgMT":1,"vidMT":2,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":800000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok / Reels","kpiView":0,"actualView":0,"note":""},{"date":"07/01/2027 (T5)","stt":7,"group":"Uốn","product":"Uốn số 1 (Tóc trung bình)","desc":"1 video (1 video kỹ thuật làm trên mẫu + video light + ảnh mẫu","imgMT":1,"vidMT":2,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":1300000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok / Reels","kpiView":0,"actualView":0,"note":""},{"date":"08/01/2027 (T6)","stt":8,"group":"Uốn","product":"Uốn số 2 (Tóc yếu)","desc":"2 video (1 video kỹ thuật làm trên mẫu + video light + ảnh mẫu","imgMT":1,"vidMT":3,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":1500000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok / Reels","kpiView":0,"actualView":0,"note":""},{"date":"09/01/2027 (T7)","stt":9,"group":"Màu nhuộm","product":"5 - 6 - 7 NB  hệ màu chuyên phủ bạc tông ấm","desc":"1 video kỹ thuật  + 1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":1,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":700000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok / Reels","kpiView":0,"actualView":0,"note":""},{"date":"10/01/2027 (CN)","stt":10,"group":"Màu nhuộm","product":"5 - 6 - 7 CB","desc":"1 video kỹ thuật  + 1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":1,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":700000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok / Reels","kpiView":0,"actualView":0,"note":""},{"date":"11/01/2027 (T2)","stt":11,"group":"Màu nhuộm","product":"Hấp Luminous Education","desc":"1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":0,"imgBudget":100000,"vidBudget":0,"totBudget":100000,"revMT":250000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Không quay","channel":"FB / TikTok / Reels","kpiView":0,"actualView":0,"note":""},{"date":"12/01/2027 (T3)","stt":12,"group":"Màu nhuộm","product":"8mnv","desc":"1 video kỹ thuật  + 1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":1,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":400000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok / Reels","kpiView":0,"actualView":0,"note":""},{"date":"13/01/2027 (T4)","stt":13,"group":"Màu nhuộm","product":"3mnv","desc":"1 video kỹ thuật  + 1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":1,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":350000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok / Reels","kpiView":0,"actualView":0,"note":""},{"date":"14/01/2027 (T5)","stt":14,"group":"Màu nhuộm","product":"6mnv","desc":"1 video kỹ thuật  + 1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":1,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":350000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok / Reels","kpiView":0,"actualView":0,"note":""},{"date":"15/01/2027 (T6)","stt":15,"group":"Màu nhuộm","product":"11 mnv","desc":"1 video kỹ thuật  + 1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":1,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":250000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok / Reels","kpiView":0,"actualView":0,"note":""},{"date":"16/01/2027 (T7)","stt":16,"group":"Màu nhuộm","product":"13 mnv","desc":"1 video kỹ thuật  + 1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":1,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":250000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok / Reels","kpiView":0,"actualView":0,"note":""},{"date":"17/01/2027 (CN)","stt":17,"group":"Màu nhuộm","product":"5 PGG","desc":"1 video kỹ thuật  + 1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":1,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":250000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok / Reels","kpiView":0,"actualView":0,"note":""},{"date":"18/01/2027 (T2)","stt":18,"group":"Màu nhuộm","product":"6 PGG","desc":"1 video kỹ thuật  + 1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":1,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":250000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok / Reels","kpiView":0,"actualView":0,"note":""},{"date":"19/01/2027 (T3)","stt":19,"group":"Màu nhuộm","product":"7 PGG","desc":"1 video kỹ thuật  + 1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":1,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":250000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok / Reels","kpiView":0,"actualView":0,"note":""},{"date":"20/01/2027 (T4)","stt":20,"group":"Màu nhuộm","product":"11 PGG","desc":"1 video kỹ thuật  + 1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":1,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":250000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok / Reels","kpiView":0,"actualView":0,"note":""},{"date":"21/01/2027 (T5)","stt":21,"group":"Màu nhuộm","product":"13 PGG","desc":"1 video kỹ thuật  + 1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":1,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":250000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok / Reels","kpiView":0,"actualView":0,"note":""},{"date":"22/01/2027 (T6)","stt":22,"group":"Màu nhuộm","product":"13 - 55","desc":"1 video kỹ thuật  + 1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":1,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":200000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok / Reels","kpiView":0,"actualView":0,"note":""},{"date":"23/01/2027 (T7)","stt":23,"group":"Màu nhuộm","product":"8.32","desc":"1 video kỹ thuật  + 1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":1,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":150000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok / Reels","kpiView":0,"actualView":0,"note":""},{"date":"24/01/2027 (CN)","stt":24,"group":"Màu nhuộm","product":"7.74","desc":"1 video kỹ thuật  + 1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":1,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":150000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok / Reels","kpiView":0,"actualView":0,"note":""},{"date":"25/01/2027 (T2)","stt":25,"group":"Màu nhuộm","product":"7.47","desc":"1 video kỹ thuật  + 1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":1,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":150000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok / Reels","kpiView":0,"actualView":0,"note":""},{"date":"26/01/2027 (T3)","stt":26,"group":"Màu nhuộm","product":"7.45","desc":"1 video kỹ thuật  + 1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":1,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":150000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok / Reels","kpiView":0,"actualView":0,"note":""},{"date":"27/01/2027 (T4)","stt":27,"group":"Màu nhuộm","product":"9.61","desc":"1 video kỹ thuật  + 1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":1,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":200000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok / Reels","kpiView":0,"actualView":0,"note":""},{"date":"28/01/2027 (T5)","stt":28,"group":"Tẩy","product":"bột tẩy","desc":"1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":0,"imgBudget":100000,"vidBudget":0,"totBudget":100000,"revMT":250000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Không quay","channel":"FB / TikTok / Reels","kpiView":0,"actualView":0,"note":""},{"date":"29/01/2027 (T6)","stt":29,"group":"Màu nhuộm","product":"5.75","desc":"1 video kỹ thuật  + 1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":1,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":200000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok / Reels","kpiView":0,"actualView":0,"note":""},{"date":"30/01/2027 (T7)","stt":30,"group":"Màu nhuộm","product":"0.88 mix blu","desc":"1 video kỹ thuật  + 1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":1,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":150000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok / Reels","kpiView":0,"actualView":0,"note":""}],
+  dec: [{"date":"21/12/2026","group":"Màu nhuộm","product":"MÀU – TRENDY ORANGE","owner":"GV màu + Media 1","imgMT":4,"imgTT":4,"vidMT":2,"vidTT":1,"trafMT":60000,"trafTT":12577,"link":"https://www.facebook.com/reel/1380741717402021","ads":752470,"rev":81355540,"status":"🟡 Đang chạy Ads"},{"date":"22/12/2026","group":"Màu nhuộm","product":"MÀU – TRENDY RED","owner":"GV màu + Media 1","imgMT":4,"imgTT":0,"vidMT":2,"vidTT":1,"trafMT":60000,"trafTT":20315,"link":"https://www.facebook.com/share/r/19sJJwvP5y/","ads":1277124,"rev":87581600,"status":"🟡 Mới có 1 video Highlight"},{"date":"23/12/2026","group":"Uốn","product":"UỐN – SỐ 0 (TÓC KHỎE)","owner":"GV uốn + Media 2","imgMT":4,"imgTT":0,"vidMT":2,"vidTT":0,"trafMT":60000,"trafTT":22244,"link":"","ads":1347607,"rev":64041600,"status":"🔴 Chậm tiến độ"},{"date":"24/12/2026","group":"Dầu gội","product":"DẦU GỘI LUMINOUS 72H","owner":"GV SP + Media 1","imgMT":4,"imgTT":4,"vidMT":2,"vidTT":0,"trafMT":60000,"trafTT":16787,"link":"https://www.facebook.com/Luminous.Vietnam/posts/pfbid0iqtLZMTq7xgNB9gjcbt6BCvC3du9jwxaZ9gB4BYpiEmrjWetsJbXMghogHLRwU62l","ads":905220,"rev":23492000,"status":"🟡 Đã đăng bộ ảnh"},{"date":"25/12/2026","group":"Màu nhuộm","product":"MÀU – CHOCOLATE 7.75","owner":"GV màu + Media 1","imgMT":4,"imgTT":0,"vidMT":2,"vidTT":2,"trafMT":60000,"trafTT":21579,"link":"https://www.facebook.com/reel/1504581794953242","ads":1056049,"rev":1601000,"status":"🟢 Đã lên Ads video mới"},{"date":"26/12/2026","group":"Màu nhuộm","product":"MÀU – T-7.44 (Cam Cháy)","owner":"GV màu + Media 1","imgMT":2,"imgTT":0,"vidMT":2,"vidTT":1,"trafMT":60000,"trafTT":20386,"link":"https://www.facebook.com/reel/2602605050166846","ads":1183676,"rev":7638340,"status":"🟢 Đang chạy Ads chủ lực"},{"date":"27/12/2026","group":"Màu nhuộm","product":"MÀU – 15VT","owner":"GV màu + Media 1","imgMT":4,"imgTT":0,"vidMT":2,"vidTT":0,"trafMT":60000,"trafTT":0,"link":"","ads":0,"rev":0,"status":"🔴 Chưa bàn giao"},{"date":"28/12/2026","group":"Uốn","product":"UỐN CPH (Định HongKong)","owner":"GV uốn + Media 2","imgMT":2,"imgTT":0,"vidMT":2,"vidTT":1,"trafMT":60000,"trafTT":0,"link":"https://www.facebook.com/reel/1195744996440670","ads":0,"rev":0,"status":"🟢 Đã lên video Uốn CPH"},{"date":"29/12/2026","group":"Uốn","product":"UỐN – SỐ 1 (TÓC TRUNG BÌNH)","owner":"GV uốn + Media 2","imgMT":4,"imgTT":0,"vidMT":2,"vidTT":0,"trafMT":60000,"trafTT":0,"link":"","ads":0,"rev":0,"status":"⏳ Theo lịch hôm nay"},{"date":"30/12/2026","group":"Tổng hợp","product":"TỔNG HỢP & NHẮC LỊCH","owner":"GV uốn + Media 2","imgMT":2,"imgTT":0,"vidMT":2,"vidTT":0,"trafMT":60000,"trafTT":0,"link":"","ads":0,"rev":0,"status":"⏳ Sắp tới"},{"date":"31/12/2026","group":"Uốn","product":"UỐN – SỐ 2 (TÓC YẾU)","owner":"GV uốn + Media 2","imgMT":4,"imgTT":0,"vidMT":2,"vidTT":2,"trafMT":60000,"trafTT":0,"link":"https://www.facebook.com/reel/1889480962504092","ads":0,"rev":0,"status":"🟢 Hoàn thành sớm 2 video"}]
+};
+let c1 = null, c2 = null;
+
+const fmtVND = n => Number(n||0).toLocaleString('vi-VN') + '₫';
+const fmtShort = n => {
+  n = Number(n||0);
+  if (n >= 1e9) return (n/1e9).toFixed(2).replace('.',',') + ' Tỷ';
+  if (n >= 1e6) return (n/1e6).toFixed(1).replace('.',',') + ' Tr';
+  return n.toLocaleString('vi-VN') + '₫';
+};
+const fmtNum = n => Number(n||0).toLocaleString('vi-VN');
+const pctClass = p => p >= 70 ? 'pct-good' : (p >= 35 ? 'pct-warn' : 'pct-low');
+const barColor = p => p >= 70 ? '#10b981' : (p >= 35 ? '#f59e0b' : '#ef4444');
+const statusChip = s => {
+  const t = String(s||'').trim() || 'Chưa làm';
+  if (/xong|đã đăng|hoàn thành|ok|đạt/i.test(t)) return '<span class="chip chip-ok">🟢 '+t+'</span>';
+  if (/đang|quay|edit|chụp|chạy/i.test(t)) return '<span class="chip chip-work">🟡 '+t+'</span>';
+  return '<span class="chip chip-wait">'+t+'</span>';
+};
+const isDone = s => /xong|đã đăng|hoàn thành|ok|đạt/i.test(String(s||''));
+
+function switchMode(m) {
+  STATE.mode = m; STATE.filter = 'ALL'; STATE.search = '';
+  document.getElementById('tabJan').classList.toggle('active', m === 'jan');
+  document.getElementById('tabDec').classList.toggle('active', m === 'dec');
+  render();
+}
+function setFilter(f) { STATE.filter = f; renderTable(); renderFilters(); }
+function onSearch(v) { STATE.search = v.toLowerCase(); renderTable(); }
+function render() { renderKPIs(); renderCharts(); renderFilters(); renderTable(); }
+
+function renderKPIs() {
+  const el = document.getElementById('kpiGrid');
+  if (STATE.mode === 'jan') {
+    const j = STATE.jan;
+    const revMT = j.reduce((a,x)=>a+x.revMT,0);
+    const revTT = j.reduce((a,x)=>a+x.revTT,0);
+    const revPct = revMT ? Math.round(revTT/revMT*1000)/10 : 0;
+    const imgTot = j.reduce((a,x)=>a+x.imgMT,0);
+    const imgDone = j.filter(x => isDone(x.imgStatus)).length;
+    const vidTot = j.reduce((a,x)=>a+x.vidMT,0);
+    const vidDone = j.filter(x => x.vidMT>0 && isDone(x.vidStatus)).reduce((a,x)=>a+x.vidMT,0);
+    const budget = j.reduce((a,x)=>a+x.totBudget,0);
+    const kpiV = j.reduce((a,x)=>a+x.kpiView,0);
+    const actV = j.reduce((a,x)=>a+x.actualView,0);
+    const viewPct = kpiV ? Math.round(actV/kpiV*1000)/10 : 0;
+    const prodPct = (imgTot+vidTot) ? Math.round((imgDone+vidDone)/(imgTot+vidTot)*100) : 0;
+
+    const cards = [
+      { label: 'Doanh Thu T1/2027', val: fmtShort(revTT), sub: 'Mục tiêu: ' + fmtShort(revMT), pct: revPct, color: '#10b981' },
+      { label: 'Tiến độ Bộ Ảnh', val: imgDone + ' / ' + imgTot + ' bộ', sub: 'NS Ảnh: 3 Tr (100k/bộ)', pct: Math.round(imgDone/imgTot*100), color: '#3b82f6' },
+      { label: 'Tiến độ Video', val: vidDone + ' / ' + vidTot + ' vid', sub: 'NS Video: 56 Tr (2 Tr/mã)', pct: Math.round(vidDone/vidTot*100), color: '#8b5cf6' },
+      { label: 'Tổng View / KPI View', val: fmtNum(actV), sub: 'KPI: ' + (kpiV ? fmtNum(kpiV) : 'Đang cập nhật'), pct: viewPct, color: '#f59e0b' },
+      { label: 'Tổng Ngân Sách SX', val: fmtShort(budget), sub: (budget/revMT*100).toFixed(2).replace('.',',') + '% DT dự kiến', pct: 100, color: '#06b6d4' },
+      { label: 'Tiến độ SX Chung', val: prodPct + '%', sub: '30 mã (01/01–30/01)', pct: prodPct, color: barColor(prodPct) }
+    ];
+    el.innerHTML = cards.map(c => `
+      <div class="kpi-card">
+        <div class="label">${c.label}</div>
+        <div class="val">${c.val}</div>
+        <div class="sub"><span>${c.sub}</span><span class="pct-pill ${pctClass(c.pct)}">${c.pct}%</span></div>
+        <div class="prog-track"><div class="prog-fill" style="width:${Math.min(100,c.pct)}%;background:${c.color}"></div></div>
+      </div>`).join('');
+  } else {
+    const d = STATE.dec;
+    const rev = d.reduce((a,x)=>a+x.rev,0), revMT = 600000000;
+    const imgTT = d.reduce((a,x)=>a+x.imgTT,0), imgMT = d.reduce((a,x)=>a+x.imgMT,0);
+    const vidTT = d.reduce((a,x)=>a+x.vidTT,0), vidMT = d.reduce((a,x)=>a+x.vidMT,0);
+    const trTT = d.reduce((a,x)=>a+x.trafTT,0), trMT = d.reduce((a,x)=>a+x.trafMT,0);
+    const ads = d.reduce((a,x)=>a+x.ads,0);
+    const cpds = rev ? (ads/rev*100) : 0;
+    const doneProg = (imgMT+vidMT) ? Math.round((imgTT+vidTT)/(imgMT+vidMT)*100) : 0;
+    const cards = [
+      { label: 'Doanh số Cả Phòng', val: fmtShort(rev), sub: 'MT: 600 Tr', pct: Math.round(rev/revMT*100), color: '#10b981' },
+      { label: 'Hình ảnh sản xuất', val: imgTT + ' / ' + imgMT, sub: 'Mục tiêu 40 ảnh', pct: Math.round(imgTT/imgMT*100), color: '#3b82f6' },
+      { label: 'Video sản xuất', val: vidTT + ' / ' + vidMT, sub: 'Mục tiêu 22 video', pct: Math.round(vidTT/vidMT*100), color: '#8b5cf6' },
+      { label: 'Traffic / Tiếp cận FB', val: fmtNum(trTT), sub: 'MT: ' + fmtNum(trMT), pct: Math.round(trTT/trMT*100), color: '#f59e0b' },
+      { label: 'Chi phí Ads (CP/DS)', val: fmtShort(ads), sub: 'CP/DS: ' + cpds.toFixed(2).replace('.',',') + '%', pct: Math.min(100, Math.round(ads/21000000*100)), color: '#06b6d4' },
+      { label: 'Tiến độ SX Nội dung', val: doneProg + '%', sub: (imgTT+vidTT)+'/'+(imgMT+vidMT)+' hạng mục', pct: doneProg, color: barColor(doneProg) }
+    ];
+    el.innerHTML = cards.map(c => `
+      <div class="kpi-card">
+        <div class="label">${c.label}</div>
+        <div class="val">${c.val}</div>
+        <div class="sub"><span>${c.sub}</span><span class="pct-pill ${pctClass(c.pct)}">${c.pct}%</span></div>
+        <div class="prog-track"><div class="prog-fill" style="width:${Math.min(100,c.pct)}%;background:${c.color}"></div></div>
+      </div>`).join('');
+  }
+}
+
+function renderCharts() {
+  if (c1) c1.destroy(); if (c2) c2.destroy();
+  const ctx1 = document.getElementById('chart1').getContext('2d');
+  const ctx2 = document.getElementById('chart2').getContext('2d');
+  if (STATE.mode === 'jan') {
+    document.getElementById('chart1Title').textContent = '📊 Top 10 Mã Doanh Thu Dự Kiến vs Thực Đạt — Tháng 1/2027 (Triệu đ)';
+    document.getElementById('chart2Title').textContent = '🎯 Cơ cấu 12 Tỷ theo Nhóm Sản Phẩm';
+    const top10 = [...STATE.jan].sort((a,b)=>b.revMT-a.revMT).slice(0,10);
+    c1 = new Chart(ctx1, {
+      type: 'bar',
+      data: {
+        labels: top10.map(x => x.product.slice(0,16)),
+        datasets: [
+          { label: 'DT Dự kiến (Tr)', data: top10.map(x => x.revMT/1e6), backgroundColor: 'rgba(59,130,246,0.78)', borderRadius: 6 },
+          { label: 'DT Thực đạt (Tr)', data: top10.map(x => x.revTT/1e6), backgroundColor: 'rgba(16,185,129,0.9)', borderRadius: 6 }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { labels: { color: '#cbd5e1', font: { family: 'Be Vietnam Pro' } } } },
+        scales: { x: { ticks: { color: '#94a3b8' } }, y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.05)' } } }
+      }
+    });
+    const byGrp = {};
+    STATE.jan.forEach(x => { byGrp[x.group] = (byGrp[x.group]||0) + x.revMT/1e9; });
+    c2 = new Chart(ctx2, {
+      type: 'doughnut',
+      data: {
+        labels: Object.keys(byGrp).map(k => k + ' (' + byGrp[k].toFixed(2) + ' Tỷ)'),
+        datasets: [{ data: Object.values(byGrp), backgroundColor: ['#3b82f6','#10b981','#f59e0b','#8b5cf6'], borderWidth: 0 }]
+      },
+      options: { responsive: true, maintainAspectRatio: false, cutout: '64%', plugins: { legend: { position: 'bottom', labels: { color: '#cbd5e1', font: { family: 'Be Vietnam Pro' } } } } }
+    });
+  } else {
+    document.getElementById('chart1Title').textContent = '📈 Doanh thu Cả Phòng (Triệu đ) & Tiếp cận FB theo ngày (21–31/12)';
+    document.getElementById('chart2Title').textContent = '🎯 Tỷ trọng Kế hoạch Nội dung T12';
+    c1 = new Chart(ctx1, {
+      type: 'bar',
+      data: {
+        labels: STATE.dec.map(x => x.date.slice(0,5)),
+        datasets: [
+          { label: 'Doanh thu Phòng (Tr)', data: STATE.dec.map(x => +(x.rev/1e6).toFixed(2)), backgroundColor: 'rgba(16,185,129,0.75)', borderRadius: 6, yAxisID: 'y' },
+          { label: 'Tiếp cận FB (Nghìn)', data: STATE.dec.map(x => +(x.trafTT/1000).toFixed(1)), type: 'line', borderColor: '#f59e0b', backgroundColor: '#f59e0b', tension: 0.35, yAxisID: 'y1' }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { labels: { color: '#cbd5e1' } } },
+        scales: {
+          x: { ticks: { color: '#94a3b8' } },
+          y: { ticks: { color: '#34d399' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+          y1: { position: 'right', ticks: { color: '#fbbf24' }, grid: { drawOnChartArea: false } }
+        }
+      }
+    });
+    const done = STATE.dec.reduce((a,x)=>a+x.imgTT+x.vidTT,0), total = STATE.dec.reduce((a,x)=>a+x.imgMT+x.vidMT,0);
+    c2 = new Chart(ctx2, {
+      type: 'doughnut',
+      data: { labels: ['Đã hoàn thành ('+done+')','Còn lại ('+(total-done)+')'], datasets: [{ data: [done, Math.max(0,total-done)], backgroundColor: ['#10b981','rgba(255,255,255,0.12)'], borderWidth: 0 }] },
+      options: { responsive: true, maintainAspectRatio: false, cutout: '68%', plugins: { legend: { position: 'bottom', labels: { color: '#cbd5e1' } } } }
+    });
+  }
+}
+
+function renderFilters() {
+  const bar = document.getElementById('filterBar');
+  const list = STATE.mode === 'jan' ? STATE.jan : STATE.dec;
+  const groups = ['ALL', ...new Set(list.map(x => x.group).filter(Boolean))];
+  bar.innerHTML = groups.map(g =>
+    `<button class="pill ${STATE.filter===g?'active':''}" onclick="setFilter('${g}')">${g==='ALL'?'Tất cả ('+list.length+')':g}</button>`
+  ).join('') + `<input class="search-box" placeholder="🔍 Tìm ngày, mã sản phẩm, kênh..." value="${STATE.search}" oninput="onSearch(this.value)" />`;
+}
+
+function renderTable() {
+  const th = document.getElementById('tableHead');
+  const tb = document.getElementById('tableBody');
+  if (STATE.mode === 'jan') {
+    document.getElementById('tableTitle').textContent = '🚀 Bảng Theo Dõi Đủ 21 Cột — Kế Hoạch Tháng 1/2027 (01/01 – 30/01/2027 | 12 Tỷ)';
+    th.innerHTML = '<tr><th>Ngày / Thứ</th><th>Mã SP & Hạng mục</th><th class="num">Ảnh / Vid</th><th class="num">Tổng NS SX</th><th class="num">DT Dự kiến</th><th class="num">DT Thực đạt</th><th>% Tiến độ DT</th><th>TT Ảnh</th><th>TT Video</th><th>Kênh đăng</th><th class="num">View (TT/KPI)</th><th>% KPI View</th><th>Link bài</th><th>Ghi chú</th></tr>';
+    const rows = STATE.jan.filter(x => (STATE.filter==='ALL' || x.group===STATE.filter) && (x.date+' '+x.product+' '+x.group+' '+x.channel+' '+x.note).toLowerCase().includes(STATE.search));
+    tb.innerHTML = rows.map(x => {
+      const pRev = x.revMT ? Math.round(x.revTT/x.revMT*1000)/10 : 0;
+      const pView = x.kpiView ? Math.round(x.actualView/x.kpiView*1000)/10 : 0;
+      const isSun = /(CN)/i.test(x.date);
+      return `<tr>
+        <td style="white-space:nowrap"><b class="${isSun?'sun':''}">${x.date}</b><div class="muted">STT ${x.stt} • ${x.group}</div></td>
+        <td><b>${x.product}</b><div class="muted" style="max-width:210px">${x.desc}</div></td>
+        <td class="num">${x.imgMT} bộ / ${x.vidMT} vid</td>
+        <td class="num">${fmtVND(x.totBudget)}</td>
+        <td class="num" style="color:#fbbf24;font-weight:700">${fmtShort(x.revMT)}</td>
+        <td class="num" style="color:#34d399;font-weight:700">${x.revTT ? fmtVND(x.revTT) : '0₫'}</td>
+        <td style="white-space:nowrap"><span class="mini-bar"><span class="mini-fill" style="width:${Math.min(100,pRev)}%;background:${barColor(pRev)}"></span></span><b>${pRev}%</b></td>
+        <td>${statusChip(x.imgStatus)}</td>
+        <td>${statusChip(x.vidStatus)}</td>
+        <td style="white-space:nowrap">${x.channel||'—'}</td>
+        <td class="num">${fmtNum(x.actualView)} / ${x.kpiView ? fmtNum(x.kpiView) : '—'}</td>
+        <td style="white-space:nowrap"><span class="mini-bar"><span class="mini-fill" style="width:${Math.min(100,pView)}%;background:${barColor(pView)}"></span></span><b>${pView}%</b></td>
+        <td>${x.link ? `<a class="link-btn" href="${x.link}" target="_blank">▶ Xem bài</a>` : '<span class="muted">Chờ link</span>'}</td>
+        <td class="muted" style="max-width:160px">${x.note||'—'}</td>
+      </tr>`;
+    }).join('');
+  } else {
+    document.getElementById('tableTitle').textContent = '📋 Chi tiết Tiến độ từng ngày & Link bài đăng (21/12 – 31/12/2026)';
+    th.innerHTML = '<tr><th>Ngày</th><th>Mã SP / Nội dung</th><th>GV & Media</th><th class="num">Ảnh (TT/MT)</th><th class="num">Video (TT/MT)</th><th class="num">Traffic FB</th><th class="num">Chi Ads</th><th class="num">DS Phòng</th><th>% Tiến độ</th><th>Link bài</th><th>Trạng thái</th></tr>';
+    const rows = STATE.dec.filter(x => (STATE.filter==='ALL' || x.group===STATE.filter) && (x.product+' '+x.owner+' '+x.date).toLowerCase().includes(STATE.search));
+    tb.innerHTML = rows.map(x => {
+      const p = (x.imgMT+x.vidMT) ? Math.round((x.imgTT+x.vidTT)/(x.imgMT+x.vidMT)*100) : 0;
+      return `<tr>
+        <td><b>${x.date.slice(0,5)}</b></td>
+        <td><b>${x.product}</b><div class="muted">${x.group}</div></td>
+        <td>${x.owner}</td>
+        <td class="num">${x.imgTT}/${x.imgMT}</td>
+        <td class="num">${x.vidTT}/${x.vidMT}</td>
+        <td class="num">${fmtNum(x.trafTT)}</td>
+        <td class="num">${x.ads ? fmtVND(x.ads) : '—'}</td>
+        <td class="num" style="color:#34d399;font-weight:700">${x.rev ? fmtVND(x.rev) : '—'}</td>
+        <td><span class="mini-bar"><span class="mini-fill" style="width:${p}%;background:${barColor(p)}"></span></span><b>${p}%</b></td>
+        <td>${x.link ? `<a class="link-btn" href="${x.link}" target="_blank">▶ Xem bài</a>` : '<span class="muted">Chưa có</span>'}</td>
+        <td>${x.status}</td>
+      </tr>`;
+    }).join('');
+  }
+}
+
+function parseCSV(text) {
+  const rows = []; let row = [], cur = '', inQ = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (ch === '"') { if (inQ && text[i+1] === '"') { cur += '"'; i++; } else inQ = !inQ; }
+    else if (ch === ',' && !inQ) { row.push(cur); cur = ''; }
+    else if ((ch === '\n' || ch === '\r') && !inQ) { if (cur || row.length) { row.push(cur); rows.push(row); row = []; cur = ''; } }
+    else cur += ch;
+  }
+  if (cur || row.length) { row.push(cur); rows.push(row); }
+  return rows;
+}
+const toNum = s => Number(String(s||'0').replace(/[^\d]/g,'')) || 0;
+
+async function refreshFromSheet() {
+  const badge = document.getElementById('syncBadge');
+  badge.textContent = '⏳ Đang tải từ Google Sheets...';
+  try {
+    const uJan = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?tqx=out:csv&sheet=' + encodeURIComponent('KẾ HOẠCH T1-2027 (12 TỶ)');
+    const uDec = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?tqx=out:csv&sheet=' + encodeURIComponent('TIẾN ĐỘ T12 & LINK BÀI');
+    const [r1, r2] = await Promise.all([fetch(uJan), fetch(uDec)]);
+    const t1 = parseCSV(await r1.text());
+    const t2 = parseCSV(await r2.text());
+    const newJan = t1.slice(2, 32).filter(r => r[0] && !r[0].includes('TỔNG')).map(r => ({
+      date: r[0]||'', stt: toNum(r[1]), group: r[2]||'', product: r[3]||'', desc: r[4]||'',
+      imgMT: toNum(r[5]), vidMT: toNum(r[6]), imgBudget: toNum(r[7]), vidBudget: toNum(r[8]), totBudget: toNum(r[9]),
+      revMT: toNum(r[10]), revTT: toNum(r[11]), link: r[13]||'', imgStatus: r[14]||'Chưa làm', vidStatus: r[15]||'Chưa làm',
+      channel: r[16]||'', kpiView: toNum(r[17]), actualView: toNum(r[18]), note: r[20]||''
+    }));
+    const newDec = t2.slice(2, 13).filter(r => r[0] && !r[0].includes('TỔNG')).map(r => ({
+      date: r[0], group: r[1], product: r[2], owner: r[3],
+      imgMT: toNum(r[4]), imgTT: toNum(r[5]), vidMT: toNum(r[6]), vidTT: toNum(r[7]),
+      trafMT: toNum(r[8]), trafTT: toNum(r[9]), link: r[10]||'', ads: toNum(r[11]), rev: toNum(r[12]), status: r[14]||''
+    }));
+    if (newJan.length) STATE.jan = newJan;
+    if (newDec.length) STATE.dec = newDec;
+    render();
+    badge.textContent = '● Đồng bộ Live lúc ' + new Date().toLocaleTimeString('vi-VN');
+  } catch (e) {
+    badge.textContent = '● Dữ liệu chuẩn (Offline)';
+  }
+}
+
+render();
+refreshFromSheet();
+</script>
+</body>
+</html>
