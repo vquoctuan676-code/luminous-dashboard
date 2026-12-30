@@ -216,7 +216,7 @@ function renderKPIs() {
     const cards = [
       { label: 'Doanh Thu T1/2027', val: fmtShort(revTT), sub: 'Mục tiêu: ' + fmtShort(revMT), pct: revPct, color: '#10b981' },
       { label: 'Tiến độ Bộ Ảnh', val: imgDone + ' / ' + imgTot + ' bộ', sub: 'NS Ảnh: 3 Tr (100k/bộ)', pct: Math.round(imgDone/imgTot*100), color: '#3b82f6' },
-      { label: 'Tiến độ Video', val: vidDone + ' / ' + vidTot + ' vid', sub: 'NS Video: 56 Tr (2 Tr/mã)', pct: Math.round(vidDone/vidTot*100), color: '#8b5cf6' },
+      { label: 'Tiến độ Video', val: vidDone + ' / ' + vidTot + ' video', sub: 'NS Video: 56 Tr (2 Tr/mã)', pct: Math.round(vidDone/vidTot*100), color: '#8b5cf6' },
       { label: 'Tổng View / KPI View', val: fmtNum(actV), sub: 'KPI: ' + (kpiV ? fmtNum(kpiV) : 'Đang cập nhật'), pct: viewPct, color: '#f59e0b' },
       { label: 'Tổng Ngân Sách SX', val: fmtShort(budget), sub: (budget/revMT*100).toFixed(2).replace('.',',') + '% DT dự kiến', pct: 100, color: '#06b6d4' },
       { label: 'Tiến độ SX Chung', val: prodPct + '%', sub: '30 mã (01/01–30/01)', pct: prodPct, color: barColor(prodPct) }
@@ -333,7 +333,7 @@ function renderTable() {
   const tb = document.getElementById('tableBody');
   if (STATE.mode === 'jan') {
     document.getElementById('tableTitle').textContent = '🚀 Bảng Theo Dõi Đủ 21 Cột — Kế Hoạch Tháng 1/2027 (01/01 – 30/01/2027 | 12 Tỷ)';
-    th.innerHTML = '<tr><th>Ngày / Thứ</th><th>Mã SP & Hạng mục</th><th class="num">Ảnh / Vid</th><th class="num">Tổng NS SX</th><th class="num">DT Dự kiến</th><th class="num">DT Thực đạt</th><th>% Tiến độ DT</th><th>TT Ảnh</th><th>TT Video</th><th>Kênh đăng</th><th class="num">View (TT/KPI)</th><th>% KPI View</th><th>Link bài</th><th>Ghi chú</th></tr>';
+    th.innerHTML = '<tr><th>Ngày / Thứ</th><th>Mã SP & Hạng mục</th><th class="num">Ảnh / Video</th><th class="num">Tổng NS SX</th><th class="num">DT Dự kiến</th><th class="num">DT Thực đạt</th><th>% Tiến độ DT</th><th>TT Ảnh</th><th>TT Video</th><th>Kênh đăng</th><th class="num">View (TT/KPI)</th><th>% KPI View</th><th>Link bài</th><th>Ghi chú</th></tr>';
     const rows = STATE.jan.filter(x => (STATE.filter==='ALL' || x.group===STATE.filter) && (x.date+' '+x.product+' '+x.group+' '+x.channel+' '+x.note).toLowerCase().includes(STATE.search));
     const totImg = rows.reduce((a,x)=>a+x.imgMT,0);
     const totVid = rows.reduce((a,x)=>a+x.vidMT,0);
@@ -350,7 +350,7 @@ function renderTable() {
     const totPView = totKpiV ? Math.round(totActV/totKpiV*1000)/10 : 0;
     const summaryRow = `<tr class="total-row">
       <td colspan="2" style="color:#fbbf24;font-size:13px">★ TỔNG CỘNG (${rows.length} MÃ) <div class="muted" style="color:#cbd5e1;font-weight:500">NS Ảnh: ${fmtVND(totImgB)} • NS Video: ${fmtVND(totVidB)}</div></td>
-      <td class="num" style="color:#60a5fa">${totImg} bộ / ${totVid} vid</td>
+      <td class="num" style="color:#60a5fa">${totImg} bộ / ${totVid} video</td>
       <td class="num" style="color:#38bdf8">${fmtVND(totBud)}</td>
       <td class="num" style="color:#fbbf24;font-size:13.5px">${fmtVND(totRevMT)}</td>
       <td class="num" style="color:#34d399;font-size:13.5px">${fmtVND(totRevTT)}</td>
@@ -370,7 +370,7 @@ function renderTable() {
       return `<tr>
         <td style="white-space:nowrap"><b class="${isSun?'sun':''}">${x.date}</b><div class="muted">STT ${x.stt} • ${x.group}</div></td>
         <td><b>${x.product}</b><div class="muted" style="max-width:210px">${x.desc}</div></td>
-        <td class="num">${x.imgMT} bộ / ${x.vidMT} vid</td>
+        <td class="num">${x.imgMT} bộ / ${x.vidMT} video</td>
         <td class="num">${fmtVND(x.totBudget)}</td>
         <td class="num" style="color:#fbbf24;font-weight:700">${fmtShort(x.revMT)}</td>
         <td class="num" style="color:#34d399;font-weight:700">${x.revTT ? fmtVND(x.revTT) : '0₫'}</td>
