@@ -253,6 +253,8 @@ const getKpiImg = x => Number(x.kpiViewImg || 0);
 const getKpiVid = x => Number(x.kpiViewVid || 0);
 const getActImg = x => Number(x.actualViewImg || 0);
 const getActVid = x => Number(x.actualViewVid || 0);
+const getReachImg = x => Number(x.reachImg || 0);
+const getReachVid = x => Number(x.reachVid || 0);
 const getTotKpiV = x => (getKpiImg(x) + getKpiVid(x)) || Number(x.kpiView || 0);
 const getTotActV = x => (getActImg(x) + getActVid(x)) || Number(x.actualView || 0);
 function renderChannelCell(x) {
@@ -495,7 +497,7 @@ function renderTable() {
   const revColHead = STATE.view === 'day' ? 'DT Ngày ' + (STATE.daily[STATE.dayIdx]?.date.slice(0,5)||'') : (STATE.view === 'week' && STATE.weekId > 0 ? 'DT Tuần ' + STATE.weekId : 'DT Thực đạt (Tháng)');
   document.getElementById('tableTitle').textContent = '🚀 Bảng Đủ 30 Mã Sản Phẩm — Đang lọc: ' + periodLbl;
   const col1Head = STATE.view === 'day' ? 'Ngày đang xem' : (STATE.view === 'week' && STATE.weekId > 0 ? 'Tuần đang xem' : 'Lịch lên bài');
-  th.innerHTML = `<tr><th>${col1Head}</th><th>Mã SP & Hạng mục</th><th class="num">Ảnh / Video</th><th class="num">Tổng NS SX</th><th class="num">DT Dự kiến</th><th class="num" style="color:#34d399">${revColHead}</th><th>% Tiến độ DT</th><th>Link ảnh & video</th><th>TT Ảnh</th><th>TT Video</th><th>Kênh đăng</th><th class="num">KPI View</th><th class="num" style="color:#38bdf8">View thực tế</th><th>% KPI View</th><th>Ghi chú</th></tr>`;
+  th.innerHTML = `<tr><th>${col1Head}</th><th>Mã SP & Hạng mục</th><th class="num">Ảnh / Video</th><th class="num">Tổng NS SX</th><th class="num">DT Dự kiến</th><th class="num" style="color:#34d399">${revColHead}</th><th>% Tiến độ DT</th><th>Link ảnh & video</th><th>TT Ảnh</th><th>TT Video</th><th>Kênh đăng</th><th class="num">KPI View</th><th class="num" style="color:#38bdf8">View thực tế</th><th class="num" style="color:#a78bfa">Lượt tiếp cận</th><th>% KPI View</th><th>Ghi chú</th></tr>`;
   const rows = baseRows.filter(x => (STATE.filter==='ALL' || x.group===STATE.filter) && (x.date+' '+x.product+' '+x.group+' '+x.channel+' '+x.note).toLowerCase().includes(STATE.search));
   const totImg = rows.reduce((a,x)=>a+x.imgMT,0);
   const totVid = rows.reduce((a,x)=>a+x.vidMT,0);
@@ -511,6 +513,8 @@ function renderTable() {
   const totKpiVid = rows.reduce((a,x)=>a+getKpiVid(x),0);
   const totActImg = rows.reduce((a,x)=>a+getActImg(x),0);
   const totActVid = rows.reduce((a,x)=>a+getActVid(x),0);
+  const totReachImg = rows.reduce((a,x)=>a+getReachImg(x),0);
+  const totReachVid = rows.reduce((a,x)=>a+getReachVid(x),0);
   const totKpiV = rows.reduce((a,x)=>a+getTotKpiV(x),0);
   const totActV = rows.reduce((a,x)=>a+getTotActV(x),0);
   const totPView = totKpiV ? Math.round(totActV/totKpiV*1000)/10 : 0;
@@ -527,12 +531,14 @@ function renderTable() {
     <td style="white-space:nowrap"><span class="ch-badge ch-tt">TikTok</span><span class="ch-badge ch-fb">FB</span></td>
     <td class="num"><div class="two-line"><span class="lbl">Ảnh:</span>${totKpiImg?fmtNum(totKpiImg):'0'}<br><span class="lbl">Video:</span>${totKpiVid?fmtNum(totKpiVid):'0'}</div></td>
     <td class="num" style="color:#38bdf8"><div class="two-line"><span class="lbl">Ảnh:</span>${fmtNum(totActImg)}<br><span class="lbl">Video:</span>${fmtNum(totActVid)}</div></td>
+    <td class="num" style="color:#a78bfa"><div class="two-line"><span class="lbl">Ảnh:</span>${fmtNum(totReachImg)}<br><span class="lbl">Video:</span>${fmtNum(totReachVid)}</div></td>
     <td style="white-space:nowrap"><span class="mini-bar"><span class="mini-fill" style="width:${Math.min(100,totPView)}%;background:${barColor(totPView)}"></span></span><b>${totPView}%</b></td>
     <td style="color:#fbbf24">${fmtShort(totRevMT)}</td>
   </tr>`;
   tb.innerHTML = summaryRow + rows.map(x => {
     const pRev = x.revMT ? Math.round(x.revPeriod/x.revMT*1000)/10 : 0;
     const xKpiImg = getKpiImg(x), xKpiVid = getKpiVid(x), xActImg = getActImg(x), xActVid = getActVid(x);
+    const xReachImg = getReachImg(x), xReachVid = getReachVid(x), xTotReach = xReachImg + xReachVid;
     const xTotKpi = getTotKpiV(x), xTotAct = getTotActV(x);
     const pView = xTotKpi ? Math.round(xTotAct/xTotKpi*1000)/10 : 0;
     const isSun = /(CN)/i.test(x.date);
@@ -553,6 +559,7 @@ function renderTable() {
       <td>${renderChannelCell(x)}</td>
       <td class="num"><div class="two-line"><span class="lbl">Ảnh:</span>${xKpiImg?fmtNum(xKpiImg):'—'}<br><span class="lbl">Video:</span>${xKpiVid?fmtNum(xKpiVid):'—'}</div></td>
       <td class="num" style="color:${xTotAct>0?'#38bdf8':'#64748b'};font-weight:700"><div class="two-line"><span class="lbl">Ảnh:</span>${fmtNum(xActImg)}<br><span class="lbl">Video:</span>${fmtNum(xActVid)}</div></td>
+      <td class="num" style="color:${xTotReach>0?'#a78bfa':'#64748b'};font-weight:700"><div class="two-line"><span class="lbl">Ảnh:</span>${fmtNum(xReachImg)}<br><span class="lbl">Video:</span>${fmtNum(xReachVid)}</div></td>
       <td style="white-space:nowrap"><span class="mini-bar"><span class="mini-fill" style="width:${Math.min(100,pView)}%;background:${barColor(pView)}"></span></span><b>${pView}%</b></td>
       <td class="muted" style="max-width:160px">${x.note||'—'}</td>
     </tr>`;

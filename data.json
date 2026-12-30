@@ -1,5 +1,5 @@
 {
-  "updatedAt": "10:31:35 30/12/2026",
+  "updatedAt": "10:33:55 30/12/2026",
   "sourceTab": "tháng 01/2027",
   "jan": [
     {
@@ -27,7 +27,9 @@
       "kpiViewImg": 0,
       "kpiViewVid": 0,
       "actualViewImg": 0,
-      "actualViewVid": 0
+      "actualViewVid": 0,
+      "reachImg": 0,
+      "reachVid": 0
     },
     {
       "date": "02/01/2027 (T7)",
@@ -54,7 +56,9 @@
       "kpiViewImg": 0,
       "kpiViewVid": 0,
       "actualViewImg": 0,
-      "actualViewVid": 0
+      "actualViewVid": 0,
+      "reachImg": 0,
+      "reachVid": 0
     },
     {
       "date": "03/01/2027 (CN)",
@@ -81,7 +85,9 @@
       "kpiViewImg": 0,
       "kpiViewVid": 0,
       "actualViewImg": 0,
-      "actualViewVid": 0
+      "actualViewVid": 0,
+      "reachImg": 0,
+      "reachVid": 0
     },
     {
       "date": "04/01/2027 (T2)",
@@ -108,7 +114,9 @@
       "kpiViewImg": 0,
       "kpiViewVid": 0,
       "actualViewImg": 0,
-      "actualViewVid": 0
+      "actualViewVid": 0,
+      "reachImg": 0,
+      "reachVid": 0
     },
     {
       "date": "05/01/2027 (T3)",
@@ -135,7 +143,9 @@
       "kpiViewImg": 0,
       "kpiViewVid": 0,
       "actualViewImg": 0,
-      "actualViewVid": 0
+      "actualViewVid": 0,
+      "reachImg": 0,
+      "reachVid": 0
     },
     {
       "date": "06/01/2027 (T4)",
@@ -162,7 +172,9 @@
       "kpiViewImg": 0,
       "kpiViewVid": 0,
       "actualViewImg": 0,
-      "actualViewVid": 0
+      "actualViewVid": 0,
+      "reachImg": 0,
+      "reachVid": 0
     },
     {
       "date": "07/01/2027 (T5)",
@@ -189,7 +201,9 @@
       "kpiViewImg": 0,
       "kpiViewVid": 0,
       "actualViewImg": 0,
-      "actualViewVid": 0
+      "actualViewVid": 0,
+      "reachImg": 0,
+      "reachVid": 0
     },
     {
       "date": "08/01/2027 (T6)",
@@ -216,7 +230,9 @@
       "kpiViewImg": 0,
       "kpiViewVid": 0,
       "actualViewImg": 0,
-      "actualViewVid": 0
+      "actualViewVid": 0,
+      "reachImg": 0,
+      "reachVid": 0
     },
     {
       "date": "09/01/2027 (T7)",
@@ -243,7 +259,9 @@
       "kpiViewImg": 0,
       "kpiViewVid": 0,
       "actualViewImg": 0,
-      "actualViewVid": 0
+      "actualViewVid": 0,
+      "reachImg": 0,
+      "reachVid": 0
     },
     {
       "date": "10/01/2027 (CN)",
@@ -270,7 +288,9 @@
       "kpiViewImg": 0,
       "kpiViewVid": 0,
       "actualViewImg": 0,
-      "actualViewVid": 0
+      "actualViewVid": 0,
+      "reachImg": 0,
+      "reachVid": 0
     },
     {
       "date": "11/01/2027 (T2)",
@@ -297,7 +317,9 @@
       "kpiViewImg": 0,
       "kpiViewVid": 0,
       "actualViewImg": 0,
-      "actualViewVid": 0
+      "actualViewVid": 0,
+      "reachImg": 0,
+      "reachVid": 0
     },
     {
       "date": "12/01/2027 (T3)",
@@ -324,7 +346,9 @@
       "kpiViewImg": 0,
       "kpiViewVid": 0,
       "actualViewImg": 0,
-      "actualViewVid": 0
+      "actualViewVid": 0,
+      "reachImg": 0,
+      "reachVid": 0
     },
     {
       "date": "13/01/2027 (T4)",
@@ -351,7 +375,9 @@
       "kpiViewImg": 0,
       "kpiViewVid": 0,
       "actualViewImg": 0,
-      "actualViewVid": 0
+      "actualViewVid": 0,
+      "reachImg": 0,
+      "reachVid": 0
     },
     {
       "date": "14/01/2027 (T5)",
@@ -378,7 +404,9 @@
       "kpiViewImg": 0,
       "kpiViewVid": 0,
       "actualViewImg": 0,
-      "actualViewVid": 0
+      "actualViewVid": 0,
+      "reachImg": 0,
+      "reachVid": 0
     },
     {
       "date": "15/01/2027 (T6)",
@@ -405,7 +433,9 @@
       "kpiViewImg": 0,
       "kpiViewVid": 0,
       "actualViewImg": 0,
-      "actualViewVid": 0
+      "actualViewVid": 0,
+      "reachImg": 0,
+      "reachVid": 0
     },
     {
       "date": "16/01/2027 (T7)",
@@ -432,7 +462,9 @@
       "kpiViewImg": 0,
       "kpiViewVid": 0,
       "actualViewImg": 0,
-      "actualViewVid": 0
+      "actualViewVid": 0,
+      "reachImg": 0,
+      "reachVid": 0
     },
     {
       "date": "17/01/2027 (CN)",
@@ -459,7 +491,9 @@
       "kpiViewImg": 0,
       "kpiViewVid": 0,
       "actualViewImg": 0,
-      "actualViewVid": 0
+      "actualViewVid": 0,
+      "reachImg": 0,
+      "reachVid": 0
     },
     {
       "date": "18/01/2027 (T2)",
@@ -486,7 +520,9 @@
       "kpiViewImg": 0,
       "kpiViewVid": 0,
       "actualViewImg": 0,
-      "actualViewVid": 0
+      "actualViewVid": 0,
+      "reachImg": 0,
+      "reachVid": 0
     },
     {
       "date": "19/01/2027 (T3)",
@@ -513,7 +549,9 @@
       "kpiViewImg": 0,
       "kpiViewVid": 0,
       "actualViewImg": 0,
-      "actualViewVid": 0
+      "actualViewVid": 0,
+      "reachImg": 0,
+      "reachVid": 0
     },
     {
       "date": "20/01/2027 (T4)",
@@ -540,7 +578,9 @@
       "kpiViewImg": 0,
       "kpiViewVid": 0,
       "actualViewImg": 0,
-      "actualViewVid": 0
+      "actualViewVid": 0,
+      "reachImg": 0,
+      "reachVid": 0
     },
     {
       "date": "21/01/2027 (T5)",
@@ -567,7 +607,9 @@
       "kpiViewImg": 0,
       "kpiViewVid": 0,
       "actualViewImg": 0,
-      "actualViewVid": 0
+      "actualViewVid": 0,
+      "reachImg": 0,
+      "reachVid": 0
     },
     {
       "date": "22/01/2027 (T6)",
@@ -594,7 +636,9 @@
       "kpiViewImg": 0,
       "kpiViewVid": 0,
       "actualViewImg": 0,
-      "actualViewVid": 0
+      "actualViewVid": 0,
+      "reachImg": 0,
+      "reachVid": 0
     },
     {
       "date": "23/01/2027 (T7)",
@@ -621,7 +665,9 @@
       "kpiViewImg": 0,
       "kpiViewVid": 0,
       "actualViewImg": 0,
-      "actualViewVid": 0
+      "actualViewVid": 0,
+      "reachImg": 0,
+      "reachVid": 0
     },
     {
       "date": "24/01/2027 (CN)",
@@ -648,7 +694,9 @@
       "kpiViewImg": 0,
       "kpiViewVid": 0,
       "actualViewImg": 0,
-      "actualViewVid": 0
+      "actualViewVid": 0,
+      "reachImg": 0,
+      "reachVid": 0
     },
     {
       "date": "25/01/2027 (T2)",
@@ -675,7 +723,9 @@
       "kpiViewImg": 0,
       "kpiViewVid": 0,
       "actualViewImg": 0,
-      "actualViewVid": 0
+      "actualViewVid": 0,
+      "reachImg": 0,
+      "reachVid": 0
     },
     {
       "date": "26/01/2027 (T3)",
@@ -702,7 +752,9 @@
       "kpiViewImg": 0,
       "kpiViewVid": 0,
       "actualViewImg": 0,
-      "actualViewVid": 0
+      "actualViewVid": 0,
+      "reachImg": 0,
+      "reachVid": 0
     },
     {
       "date": "27/01/2027 (T4)",
@@ -729,7 +781,9 @@
       "kpiViewImg": 0,
       "kpiViewVid": 0,
       "actualViewImg": 0,
-      "actualViewVid": 0
+      "actualViewVid": 0,
+      "reachImg": 0,
+      "reachVid": 0
     },
     {
       "date": "28/01/2027 (T5)",
@@ -756,7 +810,9 @@
       "kpiViewImg": 0,
       "kpiViewVid": 0,
       "actualViewImg": 0,
-      "actualViewVid": 0
+      "actualViewVid": 0,
+      "reachImg": 0,
+      "reachVid": 0
     },
     {
       "date": "29/01/2027 (T6)",
@@ -783,7 +839,9 @@
       "kpiViewImg": 0,
       "kpiViewVid": 0,
       "actualViewImg": 0,
-      "actualViewVid": 0
+      "actualViewVid": 0,
+      "reachImg": 0,
+      "reachVid": 0
     },
     {
       "date": "30/01/2027 (T7)",
@@ -810,7 +868,9 @@
       "kpiViewImg": 0,
       "kpiViewVid": 0,
       "actualViewImg": 0,
-      "actualViewVid": 0
+      "actualViewVid": 0,
+      "reachImg": 0,
+      "reachVid": 0
     }
   ],
   "daily": [
