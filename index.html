@@ -105,6 +105,12 @@
     .chip-wait { background: rgba(148,163,184,0.14); color: #94a3b8; }
     .muted { color: #64748b; font-size: 11.5px; }
     .sun { color: #fbbf24; }
+    .total-row td {
+      background: linear-gradient(90deg, rgba(245,158,11,0.16), rgba(16,185,129,0.12));
+      border-top: 2px solid rgba(245,158,11,0.65);
+      border-bottom: 2px solid rgba(245,158,11,0.65);
+      font-weight: 800; color: #fff; padding: 12px 8px;
+    }
     .footer { text-align: center; color: #64748b; font-size: 12px; margin-top: 22px; }
   </style>
 </head>
@@ -329,7 +335,35 @@ function renderTable() {
     document.getElementById('tableTitle').textContent = '🚀 Bảng Theo Dõi Đủ 21 Cột — Kế Hoạch Tháng 1/2027 (01/01 – 30/01/2027 | 12 Tỷ)';
     th.innerHTML = '<tr><th>Ngày / Thứ</th><th>Mã SP & Hạng mục</th><th class="num">Ảnh / Vid</th><th class="num">Tổng NS SX</th><th class="num">DT Dự kiến</th><th class="num">DT Thực đạt</th><th>% Tiến độ DT</th><th>TT Ảnh</th><th>TT Video</th><th>Kênh đăng</th><th class="num">View (TT/KPI)</th><th>% KPI View</th><th>Link bài</th><th>Ghi chú</th></tr>';
     const rows = STATE.jan.filter(x => (STATE.filter==='ALL' || x.group===STATE.filter) && (x.date+' '+x.product+' '+x.group+' '+x.channel+' '+x.note).toLowerCase().includes(STATE.search));
-    tb.innerHTML = rows.map(x => {
+    const totImg = rows.reduce((a,x)=>a+x.imgMT,0);
+    const totVid = rows.reduce((a,x)=>a+x.vidMT,0);
+    const totImgB = rows.reduce((a,x)=>a+x.imgBudget,0);
+    const totVidB = rows.reduce((a,x)=>a+x.vidBudget,0);
+    const totBud = rows.reduce((a,x)=>a+x.totBudget,0);
+    const totRevMT = rows.reduce((a,x)=>a+x.revMT,0);
+    const totRevTT = rows.reduce((a,x)=>a+x.revTT,0);
+    const totPRev = totRevMT ? Math.round(totRevTT/totRevMT*1000)/10 : 0;
+    const totImgDone = rows.filter(x => isDone(x.imgStatus)).length;
+    const totVidDone = rows.filter(x => x.vidMT>0 && isDone(x.vidStatus)).reduce((a,x)=>a+x.vidMT,0);
+    const totKpiV = rows.reduce((a,x)=>a+x.kpiView,0);
+    const totActV = rows.reduce((a,x)=>a+x.actualView,0);
+    const totPView = totKpiV ? Math.round(totActV/totKpiV*1000)/10 : 0;
+    const summaryRow = `<tr class="total-row">
+      <td colspan="2" style="color:#fbbf24;font-size:13px">★ TỔNG CỘNG (${rows.length} MÃ) <div class="muted" style="color:#cbd5e1;font-weight:500">NS Ảnh: ${fmtVND(totImgB)} • NS Video: ${fmtVND(totVidB)}</div></td>
+      <td class="num" style="color:#60a5fa">${totImg} bộ / ${totVid} vid</td>
+      <td class="num" style="color:#38bdf8">${fmtVND(totBud)}</td>
+      <td class="num" style="color:#fbbf24;font-size:13.5px">${fmtVND(totRevMT)}</td>
+      <td class="num" style="color:#34d399;font-size:13.5px">${fmtVND(totRevTT)}</td>
+      <td style="white-space:nowrap"><span class="mini-bar"><span class="mini-fill" style="width:${Math.min(100,totPRev)}%;background:${barColor(totPRev)}"></span></span><b>${totPRev}%</b></td>
+      <td><span class="chip chip-ok">${totImgDone}/${totImg} xong</span></td>
+      <td><span class="chip chip-ok">${totVidDone}/${totVid} xong</span></td>
+      <td style="white-space:nowrap">FB / TikTok</td>
+      <td class="num">${fmtNum(totActV)} / ${totKpiV ? fmtNum(totKpiV) : '0'}</td>
+      <td style="white-space:nowrap"><span class="mini-bar"><span class="mini-fill" style="width:${Math.min(100,totPView)}%;background:${barColor(totPView)}"></span></span><b>${totPView}%</b></td>
+      <td>—</td>
+      <td style="color:#fbbf24">Mục tiêu 12 Tỷ</td>
+    </tr>`;
+    tb.innerHTML = summaryRow + rows.map(x => {
       const pRev = x.revMT ? Math.round(x.revTT/x.revMT*1000)/10 : 0;
       const pView = x.kpiView ? Math.round(x.actualView/x.kpiView*1000)/10 : 0;
       const isSun = /(CN)/i.test(x.date);
