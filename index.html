@@ -32,7 +32,17 @@
       background: rgba(16,185,129,0.16); color: #34d399; border: 1px solid rgba(16,185,129,0.35);
     }
     .brand p { color: var(--muted); font-size: 12.5px; margin-top: 4px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 9px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; }
+    .nav-switch {
+      display: inline-flex; background: rgba(15,23,42,0.75); border: 1px solid rgba(245,158,11,0.35);
+      padding: 4px; border-radius: 12px; gap: 4px;
+    }
+    .nav-pill {
+      text-decoration: none; padding: 8px 14px; border-radius: 9px; font-size: 12.5px; font-weight: 700;
+      color: #cbd5e1; transition: all .18s; white-space: nowrap;
+    }
+    .nav-pill:hover { color: #fff; background: rgba(255,255,255,0.08); }
+    .nav-pill.active { background: linear-gradient(135deg, #f59e0b, #d97706); color: #0b1220; box-shadow: 0 4px 12px rgba(245,158,11,0.35); }
     .btn {
       cursor: pointer; border: none; border-radius: 10px; padding: 9px 14px;
       font-family: inherit; font-size: 12.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;
@@ -153,6 +163,10 @@
         <p>Theo dõi tiến độ Sản xuất Ảnh/Video, Link ảnh & video, KPI View & Doanh thu 12 Tỷ — Đồng bộ trực tiếp từ tab tháng 01/2027</p>
       </div>
       <div class="actions">
+        <div class="nav-switch">
+          <a class="nav-pill active" href="./index.html">🚀 KPI THÁNG 01/2027</a>
+          <a class="nav-pill" href="./ads.html">📢 BCC ADS HÀNG NGÀY</a>
+        </div>
         <button class="btn btn-primary" onclick="refreshFromData()">🔄 Làm mới dữ liệu</button>
         <a class="btn btn-outline" href="https://docs.google.com/spreadsheets/d/1n8Tfz-4L8376FsWeuUAonMKDSw8e7ZWP/edit?gid=1191274296#gid=1191274296" target="_blank">📊 Mở File tháng 01/2027</a>
       </div>
