@@ -552,9 +552,10 @@ async function refreshFromSheet() {
   const badge = document.getElementById('syncBadge');
   badge.textContent = '⏳ Đang tải từ Google Sheets...';
   try {
-    const uJan = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?tqx=out:csv&sheet=' + encodeURIComponent('KẾ HOẠCH T1-2027 (12 TỶ)');
-    const uDaily = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?tqx=out:csv&sheet=' + encodeURIComponent('DOANH THU NGÀY (30 MÃ)');
-    const [r1, r2] = await Promise.all([fetch(uJan), fetch(uDaily)]);
+    const ts = Date.now();
+    const uJan = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?tqx=out:csv&sheet=' + encodeURIComponent('KẾ HOẠCH T1-2027 (12 TỶ)') + '&_t=' + ts;
+    const uDaily = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?tqx=out:csv&sheet=' + encodeURIComponent('DOANH THU NGÀY (30 MÃ)') + '&_t=' + ts;
+    const [r1, r2] = await Promise.all([fetch(uJan, { cache: 'no-store' }), fetch(uDaily, { cache: 'no-store' })]);
     const t1 = parseCSV(await r1.text());
     const t2 = parseCSV(await r2.text());
     const newJan = t1.filter(r => r[0] && /^\d{2}\/\d{2}\/\d{4}/.test(r[0].trim())).map(r => ({
