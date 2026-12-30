@@ -76,6 +76,16 @@
       padding: 6px 12px; border-radius: 999px; font-family: inherit; font-size: 12px; font-weight: 600;
     }
     .pill.active { background: #2563eb; border-color: #2563eb; color: #fff; }
+    .filter-select {
+      background: rgba(15,23,42,0.92); color: #fbbf24; border: 1px solid rgba(245,158,11,0.45);
+      border-radius: 999px; padding: 6px 12px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .week-badge {
+      display: inline-block; padding: 3px 8px; border-radius: 7px; font-size: 11px; font-weight: 700;
+      background: rgba(245,158,11,0.15); color: #fbbf24; border: 1px solid rgba(245,158,11,0.35);
+      cursor: pointer; white-space: nowrap;
+    }
+    .week-badge:hover { background: #f59e0b; color: #0b1220; }
     .search-box {
       margin-left: auto; background: rgba(255,255,255,0.06); border: 1px solid var(--border);
       color: #fff; padding: 7px 12px; border-radius: 10px; font-family: inherit; font-size: 12.5px; min-width: 210px;
@@ -231,6 +241,24 @@ const statusChip = s => {
 const isDone = s => /xong|đã đăng|hoàn thành|ok|đạt/i.test(String(s||''));
 
 const getDayNum = d => { const m = String(d||'').match(/^(\d{2})\//); return m ? Number(m[1]) : 0; };
+const getWeekOfDate = d => { const n = getDayNum(d); return WEEKS.find(w => n >= w.from && n <= w.to) || WEEKS[0]; };
+function pickTableWeek(val) {
+  const id = Number(val);
+  if (id === 0) { STATE.view = 'month'; STATE.weekId = 0; }
+  else { STATE.view = 'week'; STATE.weekId = id; }
+  document.getElementById('tabMonth').classList.toggle('active', STATE.view === 'month');
+  document.getElementById('tabWeek').classList.toggle('active', STATE.view === 'week');
+  document.getElementById('tabDay').classList.toggle('active', STATE.view === 'day');
+  render();
+}
+function pickTableDay(val) {
+  if (val === 'ALL') { STATE.view = 'month'; STATE.weekId = 0; }
+  else { STATE.view = 'day'; STATE.dayIdx = Number(val); }
+  document.getElementById('tabMonth').classList.toggle('active', STATE.view === 'month');
+  document.getElementById('tabWeek').classList.toggle('active', STATE.view === 'week');
+  document.getElementById('tabDay').classList.toggle('active', STATE.view === 'day');
+  render();
+}
 function getActiveRows() {
   if (STATE.view === 'week' && STATE.weekId > 0) {
     const w = WEEKS.find(x => x.id === STATE.weekId);
@@ -414,10 +442,17 @@ function renderCharts() {
 
 function renderFilters() {
   const bar = document.getElementById('filterBar');
-  if (STATE.view === 'day') { bar.innerHTML = ''; return; }
   const list = getActiveRows();
   const groups = ['ALL', ...new Set(list.map(x => x.group).filter(Boolean))];
-  bar.innerHTML = groups.map(g =>
+  const weekSel = `<select class="filter-select" onchange="pickTableWeek(this.value)" title="Lọc theo tuần">` +
+    `<option value="0" ${STATE.view!=='week'||STATE.weekId===0?'selected':''}>📆 Lọc Tuần: Tất cả</option>` +
+    WEEKS.map(w => `<option value="${w.id}" ${STATE.view==='week'&&STATE.weekId===w.id?'selected':''}>${w.name} (${w.range})</option>`).join('') +
+    `</select>`;
+  const daySel = `<select class="filter-select" onchange="pickTableDay(this.value)" title="Lọc theo ngày">` +
+    `<option value="ALL" ${STATE.view!=='day'?'selected':''}>🔍 Lọc Ngày: Tất cả</option>` +
+    STATE.jan.map((x,i) => `<option value="${i}" ${STATE.view==='day'&&STATE.dayIdx===i?'selected':''}>${x.date} — ${x.product}</option>`).join('') +
+    `</select>`;
+  bar.innerHTML = weekSel + daySel + groups.map(g =>
     `<button class="pill ${STATE.filter===g?'active':''}" onclick="setFilter('${g}')">${g==='ALL'?'Tất cả ('+list.length+')':g}</button>`
   ).join('') + `<input class="search-box" placeholder="🔍 Tìm ngày, mã sản phẩm, kênh..." value="${STATE.search}" oninput="onSearch(this.value)" />`;
 }
@@ -432,7 +467,7 @@ function renderTable() {
       ? `Chi tiết ${WEEKS.find(w=>w.id===STATE.weekId).name} (${WEEKS.find(w=>w.id===STATE.weekId).range})`
       : 'Kế Hoạch Tháng 1/2027 (01/01 – 30/01/2027 | 12 Tỷ)');
   document.getElementById('tableTitle').textContent = '🚀 Bảng Theo Dõi Đủ 21 Cột — ' + titleSuffix;
-  th.innerHTML = '<tr><th>Ngày / Thứ</th><th>Mã SP & Hạng mục</th><th class="num">Ảnh / Video</th><th class="num">Tổng NS SX</th><th class="num">DT Dự kiến</th><th class="num">DT Thực đạt</th><th>% Tiến độ DT</th><th>TT Ảnh</th><th>TT Video</th><th>Kênh đăng</th><th class="num">View (TT/KPI)</th><th>% KPI View</th><th>Link bài</th><th>Ghi chú</th></tr>';
+  th.innerHTML = '<tr><th>Bộ lọc Tuần</th><th>Ngày / Thứ</th><th>Mã SP & Hạng mục</th><th class="num">Ảnh / Video</th><th class="num">Tổng NS SX</th><th class="num">DT Dự kiến</th><th class="num">DT Thực đạt</th><th>% Tiến độ DT</th><th>TT Ảnh</th><th>TT Video</th><th>Kênh đăng</th><th class="num">View (TT/KPI)</th><th>% KPI View</th><th>Link bài</th><th>Ghi chú</th></tr>';
   const rows = baseRows.filter(x => (STATE.filter==='ALL' || x.group===STATE.filter) && (x.date+' '+x.product+' '+x.group+' '+x.channel+' '+x.note).toLowerCase().includes(STATE.search));
   const totImg = rows.reduce((a,x)=>a+x.imgMT,0);
   const totVid = rows.reduce((a,x)=>a+x.vidMT,0);
@@ -448,7 +483,7 @@ function renderTable() {
   const totActV = rows.reduce((a,x)=>a+x.actualView,0);
   const totPView = totKpiV ? Math.round(totActV/totKpiV*1000)/10 : 0;
   const summaryRow = rows.length > 1 ? `<tr class="total-row">
-    <td colspan="2" style="color:#fbbf24;font-size:13px">★ TỔNG CỘNG (${rows.length} MÃ) <div class="muted" style="color:#cbd5e1;font-weight:500">NS Ảnh: ${fmtVND(totImgB)} • NS Video: ${fmtVND(totVidB)}</div></td>
+    <td colspan="3" style="color:#fbbf24;font-size:13px">★ TỔNG CỘNG (${rows.length} MÃ) <div class="muted" style="color:#cbd5e1;font-weight:500">NS Ảnh: ${fmtVND(totImgB)} • NS Video: ${fmtVND(totVidB)}</div></td>
     <td class="num" style="color:#60a5fa">${totImg} bộ / ${totVid} video</td>
     <td class="num" style="color:#38bdf8">${fmtVND(totBud)}</td>
     <td class="num" style="color:#fbbf24;font-size:13.5px">${fmtVND(totRevMT)}</td>
@@ -466,8 +501,11 @@ function renderTable() {
     const pRev = x.revMT ? Math.round(x.revTT/x.revMT*1000)/10 : 0;
     const pView = x.kpiView ? Math.round(x.actualView/x.kpiView*1000)/10 : 0;
     const isSun = /(CN)/i.test(x.date);
+    const wk = getWeekOfDate(x.date);
+    const fullIdx = STATE.jan.findIndex(item => item.stt === x.stt);
     return `<tr>
-      <td style="white-space:nowrap"><b class="${isSun?'sun':''}">${x.date}</b><div class="muted">STT ${x.stt} • ${x.group}</div></td>
+      <td><span class="week-badge" onclick="pickTableWeek(${STATE.view==='week'&&STATE.weekId===wk.id?0:wk.id})" title="Bấm để lọc ${wk.name}">${wk.name}</span></td>
+      <td style="white-space:nowrap;cursor:pointer" onclick="pickTableDay(${fullIdx})" title="Bấm xem riêng ngày này"><b class="${isSun?'sun':''}">${x.date}</b><div class="muted">STT ${x.stt} • ${x.group}</div></td>
       <td><b>${x.product}</b><div class="muted" style="max-width:210px">${x.desc}</div></td>
       <td class="num">${x.imgMT} bộ / ${x.vidMT} video</td>
       <td class="num">${fmtVND(x.totBudget)}</td>
