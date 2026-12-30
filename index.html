@@ -218,6 +218,11 @@ const STATE = {
   dayIdx: 0,
   filter: 'ALL',
   search: '',
+  daily: Array.from({length: 30}, (_, i) => ({
+    date: String(i + 1).padStart(2, '0') + '/01/2027',
+    total: 0,
+    revBySku: Array(30).fill(0)
+  })),
   jan: [{"date":"01/01/2027 (T6)","stt":1,"group":"Màu nhuộm","product":"ORANGE","desc":"1 video kỹ thuật  + 1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":1,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":1000000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok","kpiView":0,"actualView":0,"note":""},{"date":"02/01/2027 (T7)","stt":2,"group":"Màu nhuộm","product":"RED","desc":"1 video kỹ thuật  + 1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":1,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":250000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok","kpiView":0,"actualView":0,"note":""},{"date":"03/01/2027 (CN)","stt":3,"group":"Màu nhuộm","product":"7.75","desc":"1 video kỹ thuật  + 1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":1,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":1000000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok","kpiView":0,"actualView":0,"note":""},{"date":"04/01/2027 (T2)","stt":4,"group":"Màu nhuộm","product":"15VT","desc":"1 video kỹ thuật  + 1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":1,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":1000000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok","kpiView":0,"actualView":0,"note":""},{"date":"05/01/2027 (T3)","stt":5,"group":"Màu nhuộm","product":"t744","desc":"1 video kỹ thuật  + 1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":1,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":1000000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok","kpiView":0,"actualView":0,"note":""},{"date":"06/01/2027 (T4)","stt":6,"group":"Uốn","product":"Uốn số 0 (Tóc khỏe)","desc":"1 video (1 video kỹ thuật làm trên mẫu + video light + ảnh mẫu","imgMT":1,"vidMT":2,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":1000000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok","kpiView":0,"actualView":0,"note":""},{"date":"07/01/2027 (T5)","stt":7,"group":"Uốn","product":"Uốn số 1 (Tóc trung bình)","desc":"1 video (1 video kỹ thuật làm trên mẫu + video light + ảnh mẫu","imgMT":1,"vidMT":2,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":1000000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok","kpiView":0,"actualView":0,"note":""},{"date":"08/01/2027 (T6)","stt":8,"group":"Uốn","product":"Uốn số 2 (Tóc yếu)","desc":"2 video (1 video kỹ thuật làm trên mẫu + video light + ảnh mẫu","imgMT":1,"vidMT":3,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":1000000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok","kpiView":0,"actualView":0,"note":""},{"date":"09/01/2027 (T7)","stt":9,"group":"Màu nhuộm","product":"5 - 6 - 7 NB  hệ màu chuyên phủ bạc tông ấm","desc":"1 video kỹ thuật  + 1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":1,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":1000000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok","kpiView":0,"actualView":0,"note":""},{"date":"10/01/2027 (CN)","stt":10,"group":"Màu nhuộm","product":"5 - 6 - 7 CB","desc":"1 video kỹ thuật  + 1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":1,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":400000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok","kpiView":0,"actualView":0,"note":""},{"date":"11/01/2027 (T2)","stt":11,"group":"Màu nhuộm","product":"Hấp Luminous Education","desc":"1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":0,"imgBudget":100000,"vidBudget":0,"totBudget":100000,"revMT":200000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Không quay","channel":"FB / TikTok","kpiView":0,"actualView":0,"note":""},{"date":"12/01/2027 (T3)","stt":12,"group":"Màu nhuộm","product":"8mnv","desc":"1 video kỹ thuật  + 1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":1,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":600000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok","kpiView":0,"actualView":0,"note":""},{"date":"13/01/2027 (T4)","stt":13,"group":"Màu nhuộm","product":"3mnv","desc":"1 video kỹ thuật  + 1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":1,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":200000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok","kpiView":0,"actualView":0,"note":""},{"date":"14/01/2027 (T5)","stt":14,"group":"Màu nhuộm","product":"6mnv","desc":"1 video kỹ thuật  + 1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":1,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":200000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok","kpiView":0,"actualView":0,"note":""},{"date":"15/01/2027 (T6)","stt":15,"group":"Màu nhuộm","product":"11 mnv","desc":"1 video kỹ thuật  + 1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":1,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":150000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok","kpiView":0,"actualView":0,"note":""},{"date":"16/01/2027 (T7)","stt":16,"group":"Màu nhuộm","product":"13 mnv","desc":"1 video kỹ thuật  + 1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":1,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":150000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok","kpiView":0,"actualView":0,"note":""},{"date":"17/01/2027 (CN)","stt":17,"group":"Màu nhuộm","product":"5 PGG","desc":"1 video kỹ thuật  + 1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":1,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":150000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok","kpiView":0,"actualView":0,"note":""},{"date":"18/01/2027 (T2)","stt":18,"group":"Màu nhuộm","product":"6 PGG","desc":"1 video kỹ thuật  + 1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":1,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":150000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok","kpiView":0,"actualView":0,"note":""},{"date":"19/01/2027 (T3)","stt":19,"group":"Màu nhuộm","product":"7 PGG","desc":"1 video kỹ thuật  + 1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":1,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":150000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok","kpiView":0,"actualView":0,"note":""},{"date":"20/01/2027 (T4)","stt":20,"group":"Màu nhuộm","product":"11 PGG","desc":"1 video kỹ thuật  + 1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":1,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":150000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok","kpiView":0,"actualView":0,"note":""},{"date":"21/01/2027 (T5)","stt":21,"group":"Màu nhuộm","product":"13 PGG","desc":"1 video kỹ thuật  + 1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":1,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":150000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok","kpiView":0,"actualView":0,"note":""},{"date":"22/01/2027 (T6)","stt":22,"group":"Màu nhuộm","product":"13 - 55","desc":"1 video kỹ thuật  + 1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":1,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":150000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok","kpiView":0,"actualView":0,"note":""},{"date":"23/01/2027 (T7)","stt":23,"group":"Màu nhuộm","product":"8.32","desc":"1 video kỹ thuật  + 1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":1,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":100000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok","kpiView":0,"actualView":0,"note":""},{"date":"24/01/2027 (CN)","stt":24,"group":"Màu nhuộm","product":"7.74","desc":"1 video kỹ thuật  + 1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":1,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":100000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok","kpiView":0,"actualView":0,"note":""},{"date":"25/01/2027 (T2)","stt":25,"group":"Màu nhuộm","product":"7.47","desc":"1 video kỹ thuật  + 1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":1,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":100000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok","kpiView":0,"actualView":0,"note":""},{"date":"26/01/2027 (T3)","stt":26,"group":"Màu nhuộm","product":"7.45","desc":"1 video kỹ thuật  + 1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":1,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":100000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok","kpiView":0,"actualView":0,"note":""},{"date":"27/01/2027 (T4)","stt":27,"group":"Màu nhuộm","product":"9.61","desc":"1 video kỹ thuật  + 1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":1,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":100000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok","kpiView":0,"actualView":0,"note":""},{"date":"28/01/2027 (T5)","stt":28,"group":"Tẩy","product":"bột tẩy","desc":"1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":0,"imgBudget":100000,"vidBudget":0,"totBudget":100000,"revMT":250000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Không quay","channel":"FB / TikTok","kpiView":0,"actualView":0,"note":""},{"date":"29/01/2027 (T6)","stt":29,"group":"Màu nhuộm","product":"5.75","desc":"1 video kỹ thuật  + 1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":1,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":100000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok","kpiView":0,"actualView":0,"note":""},{"date":"30/01/2027 (T7)","stt":30,"group":"Màu nhuộm","product":"0.88 mix blu","desc":"1 video kỹ thuật  + 1 bộ ảnh gồm 4 ảnh","imgMT":1,"vidMT":1,"imgBudget":100000,"vidBudget":2000000,"totBudget":2100000,"revMT":100000000,"revTT":0,"link":"","imgStatus":"Chưa làm","vidStatus":"Chưa làm","channel":"FB / TikTok","kpiView":0,"actualView":0,"note":""}]
 };
 let c1 = null, c2 = null;
@@ -242,6 +247,34 @@ const isDone = s => /xong|đã đăng|hoàn thành|ok|đạt/i.test(String(s||''
 
 const getDayNum = d => { const m = String(d||'').match(/^(\d{2})\//); return m ? Number(m[1]) : 0; };
 const getWeekOfDate = d => { const n = getDayNum(d); return WEEKS.find(w => n >= w.from && n <= w.to) || WEEKS[0]; };
+function getPeriodRevForSku(skuIdx) {
+  const hasDailyData = STATE.daily.some(day => day.revBySku[skuIdx] > 0);
+  if (STATE.view === 'day') {
+    const dayObj = STATE.daily[STATE.dayIdx];
+    return dayObj ? (dayObj.revBySku[skuIdx] || 0) : 0;
+  }
+  if (STATE.view === 'week' && STATE.weekId > 0) {
+    const w = WEEKS.find(x => x.id === STATE.weekId);
+    let s = 0;
+    for (let d = w.from; d <= w.to; d++) s += (STATE.daily[d - 1]?.revBySku[skuIdx] || 0);
+    return s;
+  }
+  if (hasDailyData) {
+    return STATE.daily.reduce((a, day) => a + (day.revBySku[skuIdx] || 0), 0);
+  }
+  return STATE.jan[skuIdx]?.revTT || 0;
+}
+function getPeriodLabel() {
+  if (STATE.view === 'day') return 'Ngày ' + (STATE.daily[STATE.dayIdx]?.date || '01/01/2027');
+  if (STATE.view === 'week' && STATE.weekId > 0) {
+    const w = WEEKS.find(x => x.id === STATE.weekId);
+    return w.name + ' (' + w.range + ')';
+  }
+  return 'Cả Tháng 1/2027 (01–30/01)';
+}
+function getActiveRows() {
+  return STATE.jan.map((x, idx) => ({ ...x, revPeriod: getPeriodRevForSku(idx) }));
+}
 function pickTableWeek(val) {
   const id = Number(val);
   if (id === 0) { STATE.view = 'month'; STATE.weekId = 0; }
@@ -259,17 +292,6 @@ function pickTableDay(val) {
   document.getElementById('tabDay').classList.toggle('active', STATE.view === 'day');
   render();
 }
-function getActiveRows() {
-  if (STATE.view === 'week' && STATE.weekId > 0) {
-    const w = WEEKS.find(x => x.id === STATE.weekId);
-    return STATE.jan.filter(x => { const d = getDayNum(x.date); return d >= w.from && d <= w.to; });
-  }
-  if (STATE.view === 'day') {
-    const item = STATE.jan[STATE.dayIdx] || STATE.jan[0];
-    return item ? [item] : [];
-  }
-  return STATE.jan;
-}
 function setView(v) {
   STATE.view = v; STATE.filter = 'ALL'; STATE.search = '';
   document.getElementById('tabMonth').classList.toggle('active', v === 'month');
@@ -278,11 +300,11 @@ function setView(v) {
   render();
 }
 function setWeek(id) { STATE.weekId = id; STATE.filter = 'ALL'; render(); }
-function setDay(idx) { STATE.dayIdx = Math.max(0, Math.min(STATE.jan.length - 1, Number(idx))); render(); }
+function setDay(idx) { STATE.dayIdx = Math.max(0, Math.min(STATE.daily.length - 1, Number(idx))); render(); }
 function jumpToday() {
   const now = new Date();
   const dd = String(now.getDate()).padStart(2, '0');
-  const idx = STATE.jan.findIndex(x => x.date.startsWith(dd + '/01/'));
+  const idx = STATE.daily.findIndex(x => x.date.startsWith(dd + '/01/'));
   STATE.dayIdx = idx >= 0 ? idx : 0;
   render();
 }
@@ -295,16 +317,16 @@ function renderSubBar() {
   if (STATE.view === 'month') { sb.style.display = 'none'; return; }
   sb.style.display = 'flex';
   if (STATE.view === 'week') {
-    sb.innerHTML = `<span style="color:#94a3b8;font-size:12.5px;font-weight:700;margin-right:4px">📆 Chọn tuần:</span>` +
-      `<button class="pill ${STATE.weekId===0?'active':''}" onclick="setWeek(0)">Tất cả 5 tuần</button>` +
+    sb.innerHTML = `<span style="color:#94a3b8;font-size:12.5px;font-weight:700;margin-right:4px">📆 Lọc Doanh thu 30 mã theo tuần:</span>` +
+      `<button class="pill ${STATE.weekId===0?'active':''}" onclick="setWeek(0)">Cả 5 tuần</button>` +
       WEEKS.map(w => `<button class="pill ${STATE.weekId===w.id?'active':''}" onclick="setWeek(${w.id})">${w.name} (${w.range})</button>`).join('');
   } else {
-    const opts = STATE.jan.map((x,i) => `<option value="${i}" ${i===STATE.dayIdx?'selected':''}>${x.date} — ${x.product}</option>`).join('');
+    const opts = STATE.daily.map((d,i) => `<option value="${i}" ${i===STATE.dayIdx?'selected':''}>Ngày ${d.date} (Tổng 30 mã: ${fmtVND(d.total)})</option>`).join('');
     sb.innerHTML = `
-      <span style="color:#94a3b8;font-size:12.5px;font-weight:700">🔍 Chọn ngày:</span>
+      <span style="color:#94a3b8;font-size:12.5px;font-weight:700">🔍 Xem đủ 30 mã theo ngày:</span>
       <button class="btn btn-outline" style="padding:7px 12px" onclick="setDay(${STATE.dayIdx-1})" ${STATE.dayIdx<=0?'disabled':''}>◀ Ngày trước</button>
       <select class="day-select" onchange="setDay(this.value)">${opts}</select>
-      <button class="btn btn-outline" style="padding:7px 12px" onclick="setDay(${STATE.dayIdx+1})" ${STATE.dayIdx>=STATE.jan.length-1?'disabled':''}>Ngày sau ▶</button>
+      <button class="btn btn-outline" style="padding:7px 12px" onclick="setDay(${STATE.dayIdx+1})" ${STATE.dayIdx>=STATE.daily.length-1?'disabled':''}>Ngày sau ▶</button>
       <button class="btn btn-primary" style="padding:7px 12px" onclick="jumpToday()">📍 Hôm nay</button>`;
   }
 }
@@ -315,20 +337,22 @@ function renderWeekSummary() {
   panel.style.display = 'block';
   const tb = document.getElementById('weekSummaryBody');
   tb.innerHTML = WEEKS.map(w => {
-    const rows = STATE.jan.filter(x => { const d = getDayNum(x.date); return d >= w.from && d <= w.to; });
-    const imgT = rows.reduce((a,x)=>a+x.imgMT,0), vidT = rows.reduce((a,x)=>a+x.vidMT,0);
-    const imgD = rows.filter(x=>isDone(x.imgStatus)).length;
-    const vidD = rows.filter(x=>x.vidMT>0 && isDone(x.vidStatus)).reduce((a,x)=>a+x.vidMT,0);
-    const bud = rows.reduce((a,x)=>a+x.totBudget,0);
-    const revMT = rows.reduce((a,x)=>a+x.revMT,0), revTT = rows.reduce((a,x)=>a+x.revTT,0);
+    const schedRows = STATE.jan.filter(x => { const d = getDayNum(x.date); return d >= w.from && d <= w.to; });
+    const imgT = schedRows.reduce((a,x)=>a+x.imgMT,0), vidT = schedRows.reduce((a,x)=>a+x.vidMT,0);
+    const imgD = schedRows.filter(x=>isDone(x.imgStatus)).length;
+    const vidD = schedRows.filter(x=>x.vidMT>0 && isDone(x.vidStatus)).reduce((a,x)=>a+x.vidMT,0);
+    const bud = schedRows.reduce((a,x)=>a+x.totBudget,0);
+    const revMT = schedRows.reduce((a,x)=>a+x.revMT,0);
+    let revTT = 0;
+    for (let d = w.from; d <= w.to; d++) revTT += (STATE.daily[d - 1]?.total || 0);
     const pRev = revMT ? Math.round(revTT/revMT*1000)/10 : 0;
     const pProd = (imgT+vidT) ? Math.round((imgD+vidD)/(imgT+vidT)*100) : 0;
-    const kpiV = rows.reduce((a,x)=>a+x.kpiView,0), actV = rows.reduce((a,x)=>a+x.actualView,0);
+    const kpiV = schedRows.reduce((a,x)=>a+x.kpiView,0), actV = schedRows.reduce((a,x)=>a+x.actualView,0);
     const activeStyle = STATE.weekId === w.id ? 'background:rgba(245,158,11,0.14);' : '';
     return `<tr class="week-row" style="${activeStyle}" onclick="setWeek(${w.id})">
       <td><b style="color:#fbbf24">${w.name}</b></td>
       <td style="white-space:nowrap">${w.range}</td>
-      <td class="num">${rows.length} mã</td>
+      <td class="num">30 mã</td>
       <td class="num">${imgT} bộ / ${vidT} video</td>
       <td class="num">${fmtVND(bud)}</td>
       <td class="num" style="color:#fbbf24;font-weight:700">${fmtShort(revMT)}</td>
@@ -336,7 +360,7 @@ function renderWeekSummary() {
       <td style="white-space:nowrap"><span class="mini-bar"><span class="mini-fill" style="width:${Math.min(100,pRev)}%;background:${barColor(pRev)}"></span></span><b>${pRev}%</b></td>
       <td><span class="chip ${pProd>=70?'chip-ok':pProd>0?'chip-work':'chip-wait'}">${imgD+vidD}/${imgT+vidT} (${pProd}%)</span></td>
       <td class="num">${fmtNum(actV)} / ${kpiV ? fmtNum(kpiV) : '0'}</td>
-      <td><span class="link-btn">${STATE.weekId===w.id?'✓ Đang xem':'Xem tuần ▶'}</span></td>
+      <td><span class="link-btn">${STATE.weekId===w.id?'✓ Đang lọc 30 mã':'Lọc 30 mã ▶'}</span></td>
     </tr>`;
   }).join('');
 }
@@ -345,7 +369,7 @@ function renderKPIs() {
   const el = document.getElementById('kpiGrid');
   const j = getActiveRows();
   const revMT = j.reduce((a,x)=>a+x.revMT,0);
-  const revTT = j.reduce((a,x)=>a+x.revTT,0);
+  const revTT = j.reduce((a,x)=>a+x.revPeriod,0);
   const revPct = revMT ? Math.round(revTT/revMT*1000)/10 : 0;
   const imgTot = j.reduce((a,x)=>a+x.imgMT,0);
   const imgDone = j.filter(x => isDone(x.imgStatus)).length;
@@ -358,16 +382,16 @@ function renderKPIs() {
   const actV = j.reduce((a,x)=>a+x.actualView,0);
   const viewPct = kpiV ? Math.round(actV/kpiV*1000)/10 : 0;
   const prodPct = (imgTot+vidTot) ? Math.round((imgDone+vidDone)/(imgTot+vidTot)*100) : 0;
-  const scopeLabel = STATE.view === 'day' && j[0] ? j[0].date : (STATE.view === 'week' && STATE.weekId > 0 ? WEEKS.find(w=>w.id===STATE.weekId).name + ' (' + WEEKS.find(w=>w.id===STATE.weekId).range + ')' : '30 mã (01/01–30/01)');
-  const revTitle = STATE.view === 'day' ? 'Doanh Thu Ngày' : (STATE.view === 'week' && STATE.weekId > 0 ? 'Doanh Thu Tuần ' + STATE.weekId : 'Doanh Thu T1/2027');
+  const scopeLabel = getPeriodLabel();
+  const revTitle = STATE.view === 'day' ? 'Doanh Thu 30 Mã — ' + (STATE.daily[STATE.dayIdx]?.date||'') : (STATE.view === 'week' && STATE.weekId > 0 ? 'Doanh Thu 30 Mã — Tuần ' + STATE.weekId : 'Tổng Doanh Thu 30 Mã (T1)');
 
   const cards = [
-    { label: revTitle, val: fmtShort(revTT), sub: 'Mục tiêu: ' + fmtShort(revMT), pct: revPct, color: '#10b981' },
+    { label: revTitle, val: fmtShort(revTT), sub: 'Mục tiêu tháng: ' + fmtShort(revMT), pct: revPct, color: '#10b981' },
     { label: 'Tiến độ Bộ Ảnh', val: imgDone + ' / ' + imgTot + ' bộ', sub: 'NS Ảnh: ' + fmtShort(imgBud), pct: imgTot ? Math.round(imgDone/imgTot*100) : 0, color: '#3b82f6' },
     { label: 'Tiến độ Video', val: vidDone + ' / ' + vidTot + ' video', sub: 'NS Video: ' + fmtShort(vidBud), pct: vidTot ? Math.round(vidDone/vidTot*100) : 0, color: '#8b5cf6' },
     { label: 'Tổng View / KPI View', val: fmtNum(actV), sub: 'KPI: ' + (kpiV ? fmtNum(kpiV) : 'Đang cập nhật'), pct: viewPct, color: '#f59e0b' },
     { label: 'Tổng Ngân Sách SX', val: fmtShort(budget), sub: (revMT ? (budget/revMT*100).toFixed(2).replace('.',',') : '0') + '% DT dự kiến', pct: 100, color: '#06b6d4' },
-    { label: 'Tiến độ SX Chung', val: prodPct + '%', sub: scopeLabel, pct: prodPct, color: barColor(prodPct) }
+    { label: 'Phạm vi đang xem', val: '30 mã SP', sub: scopeLabel, pct: prodPct, color: barColor(prodPct) }
   ];
   el.innerHTML = cards.map(c => `
     <div class="kpi-card">
@@ -385,89 +409,73 @@ function renderCharts() {
   const active = getActiveRows();
 
   if (STATE.view === 'week' && STATE.weekId === 0) {
-    document.getElementById('chart1Title').textContent = '📊 So sánh Doanh Thu Dự Kiến vs Thực Đạt theo 5 Tuần (Tỷ đ)';
-    document.getElementById('chart2Title').textContent = '🎯 Tỷ trọng Doanh Thu 5 Tuần (Tổng 12 Tỷ)';
+    document.getElementById('chart1Title').textContent = '📊 Doanh Thu Thực Đạt 30 Mã theo 5 Tuần (Triệu đ)';
+    document.getElementById('chart2Title').textContent = '🎯 Cơ cấu 12 Tỷ theo Nhóm Sản Phẩm';
     const wData = WEEKS.map(w => {
-      const rs = STATE.jan.filter(x => { const d = getDayNum(x.date); return d >= w.from && d <= w.to; });
-      return { name: w.name, mt: rs.reduce((a,x)=>a+x.revMT,0)/1e9, tt: rs.reduce((a,x)=>a+x.revTT,0)/1e9 };
+      let tt = 0; for (let d = w.from; d <= w.to; d++) tt += (STATE.daily[d - 1]?.total || 0);
+      return { name: w.name + ' (' + w.range + ')', tt: +(tt/1e6).toFixed(2) };
     });
     c1 = new Chart(ctx1, {
       type: 'bar',
       data: {
         labels: wData.map(x => x.name),
-        datasets: [
-          { label: 'DT Dự kiến (Tỷ)', data: wData.map(x => +x.mt.toFixed(2)), backgroundColor: 'rgba(59,130,246,0.8)', borderRadius: 6 },
-          { label: 'DT Thực đạt (Tỷ)', data: wData.map(x => +x.tt.toFixed(2)), backgroundColor: 'rgba(16,185,129,0.9)', borderRadius: 6 }
-        ]
+        datasets: [{ label: 'DT Thực đạt 30 mã (Tr)', data: wData.map(x => x.tt), backgroundColor: 'rgba(16,185,129,0.9)', borderRadius: 6 }]
       },
       options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: '#cbd5e1', font: { family: 'Be Vietnam Pro' } } } }, scales: { x: { ticks: { color: '#94a3b8' } }, y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.05)' } } } }
     });
-    c2 = new Chart(ctx2, {
-      type: 'doughnut',
-      data: {
-        labels: wData.map(x => x.name + ' (' + x.mt.toFixed(2) + ' Tỷ)'),
-        datasets: [{ data: wData.map(x => +x.mt.toFixed(2)), backgroundColor: ['#3b82f6','#10b981','#f59e0b','#8b5cf6','#06b6d4'], borderWidth: 0 }]
-      },
-      options: { responsive: true, maintainAspectRatio: false, cutout: '62%', plugins: { legend: { position: 'bottom', labels: { color: '#cbd5e1', font: { family: 'Be Vietnam Pro' } } } } }
-    });
   } else {
-    const items = STATE.view === 'month' ? [...active].sort((a,b)=>b.revMT-a.revMT).slice(0,10) : active;
-    document.getElementById('chart1Title').textContent = STATE.view === 'month'
-      ? '📊 Top 10 Mã Doanh Thu Dự Kiến vs Thực Đạt — Tháng 1/2027 (Triệu đ)'
-      : (STATE.view === 'day' ? '📊 Doanh Thu Dự Kiến vs Thực Đạt — ' + (active[0]?.date||'') + ' (Triệu đ)' : '📊 Doanh Thu Dự Kiến vs Thực Đạt — ' + WEEKS.find(w=>w.id===STATE.weekId).name + ' (Triệu đ)');
-    document.getElementById('chart2Title').textContent = '🎯 Cơ cấu Doanh Thu theo Nhóm Sản Phẩm';
+    const items = [...active].sort((a,b)=>(b.revPeriod - a.revPeriod) || (b.revMT - a.revMT)).slice(0,10);
+    document.getElementById('chart1Title').textContent = '📊 Top 10 Mã Doanh Thu — ' + getPeriodLabel() + ' (Triệu đ)';
+    document.getElementById('chart2Title').textContent = '🎯 Cơ cấu 12 Tỷ theo Nhóm Sản Phẩm';
     c1 = new Chart(ctx1, {
       type: 'bar',
       data: {
-        labels: items.map(x => (STATE.view==='month' ? x.product.slice(0,16) : x.date.slice(0,5)+' '+x.product.slice(0,12))),
+        labels: items.map(x => x.product.slice(0,16)),
         datasets: [
-          { label: 'DT Dự kiến (Tr)', data: items.map(x => x.revMT/1e6), backgroundColor: 'rgba(59,130,246,0.78)', borderRadius: 6 },
-          { label: 'DT Thực đạt (Tr)', data: items.map(x => x.revTT/1e6), backgroundColor: 'rgba(16,185,129,0.9)', borderRadius: 6 }
+          { label: 'DT Dự kiến Tháng (Tr)', data: items.map(x => x.revMT/1e6), backgroundColor: 'rgba(59,130,246,0.75)', borderRadius: 6 },
+          { label: 'DT Thực đạt (' + getPeriodLabel() + ') (Tr)', data: items.map(x => +(x.revPeriod/1e6).toFixed(2)), backgroundColor: 'rgba(16,185,129,0.95)', borderRadius: 6 }
         ]
       },
       options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: '#cbd5e1', font: { family: 'Be Vietnam Pro' } } } }, scales: { x: { ticks: { color: '#94a3b8' } }, y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.05)' } } } }
     });
-    const byGrp = {};
-    active.forEach(x => { byGrp[x.group] = (byGrp[x.group]||0) + x.revMT/1e9; });
-    c2 = new Chart(ctx2, {
-      type: 'doughnut',
-      data: {
-        labels: Object.keys(byGrp).map(k => k + ' (' + byGrp[k].toFixed(2) + ' Tỷ)'),
-        datasets: [{ data: Object.values(byGrp), backgroundColor: ['#3b82f6','#10b981','#f59e0b','#8b5cf6'], borderWidth: 0 }]
-      },
-      options: { responsive: true, maintainAspectRatio: false, cutout: '64%', plugins: { legend: { position: 'bottom', labels: { color: '#cbd5e1', font: { family: 'Be Vietnam Pro' } } } } }
-    });
   }
+  const byGrp = {};
+  active.forEach(x => { byGrp[x.group] = (byGrp[x.group]||0) + x.revMT/1e9; });
+  c2 = new Chart(ctx2, {
+    type: 'doughnut',
+    data: {
+      labels: Object.keys(byGrp).map(k => k + ' (' + byGrp[k].toFixed(2) + ' Tỷ)'),
+      datasets: [{ data: Object.values(byGrp), backgroundColor: ['#3b82f6','#10b981','#f59e0b','#8b5cf6'], borderWidth: 0 }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, cutout: '64%', plugins: { legend: { position: 'bottom', labels: { color: '#cbd5e1', font: { family: 'Be Vietnam Pro' } } } } }
+  });
 }
 
 function renderFilters() {
   const bar = document.getElementById('filterBar');
   const list = getActiveRows();
   const groups = ['ALL', ...new Set(list.map(x => x.group).filter(Boolean))];
-  const weekSel = `<select class="filter-select" onchange="pickTableWeek(this.value)" title="Lọc theo tuần">` +
-    `<option value="0" ${STATE.view!=='week'||STATE.weekId===0?'selected':''}>📆 Lọc Tuần: Tất cả</option>` +
+  const daySel = `<select class="filter-select" onchange="pickTableDay(this.value)" title="Lọc doanh thu 30 mã theo 1 ngày">` +
+    `<option value="ALL" ${STATE.view!=='day'?'selected':''}>🔍 Lọc Ngày ▽ (Tất cả 30 ngày)</option>` +
+    STATE.daily.map((d,i) => `<option value="${i}" ${STATE.view==='day'&&STATE.dayIdx===i?'selected':''}>Ngày ${d.date}</option>`).join('') +
+    `</select>`;
+  const weekSel = `<select class="filter-select" onchange="pickTableWeek(this.value)" title="Lọc doanh thu 30 mã theo tuần">` +
+    `<option value="0" ${STATE.view!=='week'||STATE.weekId===0?'selected':''}>📆 Lọc Tuần ▽ (Tất cả)</option>` +
     WEEKS.map(w => `<option value="${w.id}" ${STATE.view==='week'&&STATE.weekId===w.id?'selected':''}>${w.name} (${w.range})</option>`).join('') +
     `</select>`;
-  const daySel = `<select class="filter-select" onchange="pickTableDay(this.value)" title="Lọc theo ngày">` +
-    `<option value="ALL" ${STATE.view!=='day'?'selected':''}>🔍 Lọc Ngày: Tất cả</option>` +
-    STATE.jan.map((x,i) => `<option value="${i}" ${STATE.view==='day'&&STATE.dayIdx===i?'selected':''}>${x.date} — ${x.product}</option>`).join('') +
-    `</select>`;
-  bar.innerHTML = weekSel + daySel + groups.map(g =>
+  bar.innerHTML = daySel + weekSel + groups.map(g =>
     `<button class="pill ${STATE.filter===g?'active':''}" onclick="setFilter('${g}')">${g==='ALL'?'Tất cả ('+list.length+')':g}</button>`
-  ).join('') + `<input class="search-box" placeholder="🔍 Tìm ngày, mã sản phẩm, kênh..." value="${STATE.search}" oninput="onSearch(this.value)" />`;
+  ).join('') + `<input class="search-box" placeholder="🔍 Tìm mã sản phẩm, nhóm..." value="${STATE.search}" oninput="onSearch(this.value)" />`;
 }
 
 function renderTable() {
   const th = document.getElementById('tableHead');
   const tb = document.getElementById('tableBody');
   const baseRows = getActiveRows();
-  const titleSuffix = STATE.view === 'day' && baseRows[0]
-    ? `Chi tiết Ngày ${baseRows[0].date} — ${baseRows[0].product}`
-    : (STATE.view === 'week' && STATE.weekId > 0
-      ? `Chi tiết ${WEEKS.find(w=>w.id===STATE.weekId).name} (${WEEKS.find(w=>w.id===STATE.weekId).range})`
-      : 'Kế Hoạch Tháng 1/2027 (01/01 – 30/01/2027 | 12 Tỷ)');
-  document.getElementById('tableTitle').textContent = '🚀 Bảng Theo Dõi Đủ 21 Cột — ' + titleSuffix;
-  th.innerHTML = '<tr><th>Bộ lọc Tuần</th><th>Ngày / Thứ</th><th>Mã SP & Hạng mục</th><th class="num">Ảnh / Video</th><th class="num">Tổng NS SX</th><th class="num">DT Dự kiến</th><th class="num">DT Thực đạt</th><th>% Tiến độ DT</th><th>TT Ảnh</th><th>TT Video</th><th>Kênh đăng</th><th class="num">View (TT/KPI)</th><th>% KPI View</th><th>Link bài</th><th>Ghi chú</th></tr>';
+  const periodLbl = getPeriodLabel();
+  const revColHead = STATE.view === 'day' ? 'DT Ngày ' + (STATE.daily[STATE.dayIdx]?.date.slice(0,5)||'') : (STATE.view === 'week' && STATE.weekId > 0 ? 'DT Tuần ' + STATE.weekId : 'DT Thực đạt (Tháng)');
+  document.getElementById('tableTitle').textContent = '🚀 Bảng Đủ 30 Mã Sản Phẩm — Đang lọc: ' + periodLbl;
+  th.innerHTML = `<tr><th>Lịch lên bài</th><th>Mã SP & Hạng mục</th><th class="num">Ảnh / Video</th><th class="num">Tổng NS SX</th><th class="num">DT Dự kiến</th><th class="num" style="color:#34d399">${revColHead}</th><th>% Tiến độ DT</th><th>TT Ảnh</th><th>TT Video</th><th>Kênh đăng</th><th class="num">View (TT/KPI)</th><th>% KPI View</th><th>Link bài</th><th>Ghi chú</th></tr>`;
   const rows = baseRows.filter(x => (STATE.filter==='ALL' || x.group===STATE.filter) && (x.date+' '+x.product+' '+x.group+' '+x.channel+' '+x.note).toLowerCase().includes(STATE.search));
   const totImg = rows.reduce((a,x)=>a+x.imgMT,0);
   const totVid = rows.reduce((a,x)=>a+x.vidMT,0);
@@ -475,19 +483,19 @@ function renderTable() {
   const totVidB = rows.reduce((a,x)=>a+x.vidBudget,0);
   const totBud = rows.reduce((a,x)=>a+x.totBudget,0);
   const totRevMT = rows.reduce((a,x)=>a+x.revMT,0);
-  const totRevTT = rows.reduce((a,x)=>a+x.revTT,0);
+  const totRevTT = rows.reduce((a,x)=>a+x.revPeriod,0);
   const totPRev = totRevMT ? Math.round(totRevTT/totRevMT*1000)/10 : 0;
   const totImgDone = rows.filter(x => isDone(x.imgStatus)).length;
   const totVidDone = rows.filter(x => x.vidMT>0 && isDone(x.vidStatus)).reduce((a,x)=>a+x.vidMT,0);
   const totKpiV = rows.reduce((a,x)=>a+x.kpiView,0);
   const totActV = rows.reduce((a,x)=>a+x.actualView,0);
   const totPView = totKpiV ? Math.round(totActV/totKpiV*1000)/10 : 0;
-  const summaryRow = rows.length > 1 ? `<tr class="total-row">
-    <td colspan="3" style="color:#fbbf24;font-size:13px">★ TỔNG CỘNG (${rows.length} MÃ) <div class="muted" style="color:#cbd5e1;font-weight:500">NS Ảnh: ${fmtVND(totImgB)} • NS Video: ${fmtVND(totVidB)}</div></td>
+  const summaryRow = `<tr class="total-row">
+    <td colspan="2" style="color:#fbbf24;font-size:13px">★ TỔNG CỘNG (${rows.length} MÃ) — ${periodLbl} <div class="muted" style="color:#cbd5e1;font-weight:500">NS Ảnh: ${fmtVND(totImgB)} • NS Video: ${fmtVND(totVidB)}</div></td>
     <td class="num" style="color:#60a5fa">${totImg} bộ / ${totVid} video</td>
     <td class="num" style="color:#38bdf8">${fmtVND(totBud)}</td>
     <td class="num" style="color:#fbbf24;font-size:13.5px">${fmtVND(totRevMT)}</td>
-    <td class="num" style="color:#34d399;font-size:13.5px">${fmtVND(totRevTT)}</td>
+    <td class="num" style="color:#34d399;font-size:14px">${fmtVND(totRevTT)}</td>
     <td style="white-space:nowrap"><span class="mini-bar"><span class="mini-fill" style="width:${Math.min(100,totPRev)}%;background:${barColor(totPRev)}"></span></span><b>${totPRev}%</b></td>
     <td><span class="chip chip-ok">${totImgDone}/${totImg} xong</span></td>
     <td><span class="chip chip-ok">${totVidDone}/${totVid} xong</span></td>
@@ -496,21 +504,18 @@ function renderTable() {
     <td style="white-space:nowrap"><span class="mini-bar"><span class="mini-fill" style="width:${Math.min(100,totPView)}%;background:${barColor(totPView)}"></span></span><b>${totPView}%</b></td>
     <td>—</td>
     <td style="color:#fbbf24">${fmtShort(totRevMT)}</td>
-  </tr>` : '';
+  </tr>`;
   tb.innerHTML = summaryRow + rows.map(x => {
-    const pRev = x.revMT ? Math.round(x.revTT/x.revMT*1000)/10 : 0;
+    const pRev = x.revMT ? Math.round(x.revPeriod/x.revMT*1000)/10 : 0;
     const pView = x.kpiView ? Math.round(x.actualView/x.kpiView*1000)/10 : 0;
     const isSun = /(CN)/i.test(x.date);
-    const wk = getWeekOfDate(x.date);
-    const fullIdx = STATE.jan.findIndex(item => item.stt === x.stt);
     return `<tr>
-      <td><span class="week-badge" onclick="pickTableWeek(${STATE.view==='week'&&STATE.weekId===wk.id?0:wk.id})" title="Bấm để lọc ${wk.name}">${wk.name}</span></td>
-      <td style="white-space:nowrap;cursor:pointer" onclick="pickTableDay(${fullIdx})" title="Bấm xem riêng ngày này"><b class="${isSun?'sun':''}">${x.date}</b><div class="muted">STT ${x.stt} • ${x.group}</div></td>
+      <td style="white-space:nowrap"><b class="${isSun?'sun':''}">${x.date}</b><div class="muted">STT ${x.stt} • ${x.group}</div></td>
       <td><b>${x.product}</b><div class="muted" style="max-width:210px">${x.desc}</div></td>
       <td class="num">${x.imgMT} bộ / ${x.vidMT} video</td>
       <td class="num">${fmtVND(x.totBudget)}</td>
       <td class="num" style="color:#fbbf24;font-weight:700">${fmtShort(x.revMT)}</td>
-      <td class="num" style="color:#34d399;font-weight:700">${x.revTT ? fmtVND(x.revTT) : '0₫'}</td>
+      <td class="num" style="color:${x.revPeriod>0?'#34d399':'#64748b'};font-weight:700">${fmtVND(x.revPeriod)}</td>
       <td style="white-space:nowrap"><span class="mini-bar"><span class="mini-fill" style="width:${Math.min(100,pRev)}%;background:${barColor(pRev)}"></span></span><b>${pRev}%</b></td>
       <td>${statusChip(x.imgStatus)}</td>
       <td>${statusChip(x.vidStatus)}</td>
@@ -542,15 +547,23 @@ async function refreshFromSheet() {
   badge.textContent = '⏳ Đang tải từ Google Sheets...';
   try {
     const uJan = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?tqx=out:csv&sheet=' + encodeURIComponent('KẾ HOẠCH T1-2027 (12 TỶ)');
-    const r1 = await fetch(uJan);
+    const uDaily = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?tqx=out:csv&sheet=' + encodeURIComponent('DOANH THU NGÀY (30 MÃ)');
+    const [r1, r2] = await Promise.all([fetch(uJan), fetch(uDaily)]);
     const t1 = parseCSV(await r1.text());
+    const t2 = parseCSV(await r2.text());
     const newJan = t1.filter(r => r[0] && /^\d{2}\/\d{2}\/\d{4}/.test(r[0].trim())).map(r => ({
       date: r[0]||'', stt: toNum(r[1]), group: r[2]||'', product: r[3]||'', desc: r[4]||'',
       imgMT: toNum(r[5]), vidMT: toNum(r[6]), imgBudget: toNum(r[7]), vidBudget: toNum(r[8]), totBudget: toNum(r[9]),
       revMT: toNum(r[10]), revTT: toNum(r[11]), link: r[13]||'', imgStatus: r[14]||'Chưa làm', vidStatus: r[15]||'Chưa làm',
       channel: r[16]||'', kpiView: toNum(r[17]), actualView: toNum(r[18]), note: r[20]||''
     }));
+    const newDaily = t2.filter(r => r[0] && /^\d{1,2}\/\d{1,2}\/\d{4}/.test(r[0].trim())).map(r => {
+      const revBySku = [];
+      for (let i = 0; i < 30; i++) revBySku.push(toNum(r[2 + i]));
+      return { date: r[0].trim(), total: toNum(r[1]) || revBySku.reduce((a,b)=>a+b,0), revBySku };
+    });
     if (newJan.length) STATE.jan = newJan;
+    if (newDaily.length) STATE.daily = newDaily;
     render();
     badge.textContent = '● Đồng bộ Live lúc ' + new Date().toLocaleTimeString('vi-VN');
   } catch (e) {
