@@ -394,7 +394,7 @@ async function refreshFromSheet() {
     const uJan = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?tqx=out:csv&sheet=' + encodeURIComponent('KẾ HOẠCH T1-2027 (12 TỶ)');
     const r1 = await fetch(uJan);
     const t1 = parseCSV(await r1.text());
-    const newJan = t1.slice(2, 32).filter(r => r[0] && !r[0].includes('TỔNG')).map(r => ({
+    const newJan = t1.filter(r => r[0] && /^\d{2}\/\d{2}\/\d{4}/.test(r[0].trim())).map(r => ({
       date: r[0]||'', stt: toNum(r[1]), group: r[2]||'', product: r[3]||'', desc: r[4]||'',
       imgMT: toNum(r[5]), vidMT: toNum(r[6]), imgBudget: toNum(r[7]), vidBudget: toNum(r[8]), totBudget: toNum(r[9]),
       revMT: toNum(r[10]), revTT: toNum(r[11]), link: r[13]||'', imgStatus: r[14]||'Chưa làm', vidStatus: r[15]||'Chưa làm',
