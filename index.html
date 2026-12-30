@@ -113,6 +113,11 @@
     .chip-ok   { background: rgba(16,185,129,0.18); color: #34d399; }
     .chip-work { background: rgba(245,158,11,0.18); color: #fbbf24; }
     .chip-wait { background: rgba(148,163,184,0.14); color: #94a3b8; }
+    .ch-badge { display: inline-block; padding: 2px 7px; border-radius: 5px; font-size: 10.5px; font-weight: 700; text-decoration: none; margin: 1px 2px 1px 0; white-space: nowrap; }
+    .ch-tt { background: rgba(236,72,153,0.18); color: #f472b6; border: 1px solid rgba(236,72,153,0.35); }
+    .ch-fb { background: rgba(59,130,246,0.18); color: #60a5fa; border: 1px solid rgba(59,130,246,0.35); }
+    .two-line { line-height: 1.45; white-space: nowrap; font-size: 11.5px; }
+    .two-line .lbl { color: #64748b; font-weight: 600; margin-right: 4px; }
     .muted { color: #64748b; font-size: 11.5px; }
     .sun { color: #fbbf24; }
     .total-row td {
@@ -244,6 +249,20 @@ const statusChip = s => {
   return '<span class="chip chip-wait">'+t+'</span>';
 };
 const isDone = s => /xong|đã đăng|hoàn thành|ok|đạt/i.test(String(s||''));
+const getKpiImg = x => Number(x.kpiViewImg || 0);
+const getKpiVid = x => Number(x.kpiViewVid || 0);
+const getActImg = x => Number(x.actualViewImg || 0);
+const getActVid = x => Number(x.actualViewVid || 0);
+const getTotKpiV = x => (getKpiImg(x) + getKpiVid(x)) || Number(x.kpiView || 0);
+const getTotActV = x => (getActImg(x) + getActVid(x)) || Number(x.actualView || 0);
+function renderChannelCell(x) {
+  const tt = String(x.channelTiktok || '').trim();
+  const fb = String(x.channelFb || '').trim();
+  if (!tt && !fb) return x.channel ? `<span class="muted">${x.channel}</span>` : '<span class="muted">—</span>';
+  const ttHtml = tt ? (/^https?:\/\//i.test(tt) ? `<a class="ch-badge ch-tt" href="${tt}" target="_blank">▶ TikTok</a>` : `<span class="ch-badge ch-tt">TikTok: ${tt}</span>`) : '';
+  const fbHtml = fb ? (/^https?:\/\//i.test(fb) ? `<a class="ch-badge ch-fb" href="${fb}" target="_blank">▶ FB</a>` : `<span class="ch-badge ch-fb">FB: ${fb}</span>`) : '';
+  return `<div class="two-line">${ttHtml}${ttHtml&&fbHtml?'<br>':''}${fbHtml}</div>`;
+}
 
 const getDayNum = d => { const m = String(d||'').match(/^(\d{2})\//); return m ? Number(m[1]) : 0; };
 const getWeekOfDate = d => { const n = getDayNum(d); return WEEKS.find(w => n >= w.from && n <= w.to) || WEEKS[0]; };
@@ -378,8 +397,8 @@ function renderKPIs() {
   const imgBud = j.reduce((a,x)=>a+x.imgBudget,0);
   const vidBud = j.reduce((a,x)=>a+x.vidBudget,0);
   const budget = j.reduce((a,x)=>a+x.totBudget,0);
-  const kpiV = j.reduce((a,x)=>a+x.kpiView,0);
-  const actV = j.reduce((a,x)=>a+x.actualView,0);
+  const kpiV = j.reduce((a,x)=>a+getTotKpiV(x),0);
+  const actV = j.reduce((a,x)=>a+getTotActV(x),0);
   const viewPct = kpiV ? Math.round(actV/kpiV*1000)/10 : 0;
   const prodPct = (imgTot+vidTot) ? Math.round((imgDone+vidDone)/(imgTot+vidTot)*100) : 0;
   const scopeLabel = getPeriodLabel();
@@ -488,8 +507,12 @@ function renderTable() {
   const totPRev = totRevMT ? Math.round(totRevTT/totRevMT*1000)/10 : 0;
   const totImgDone = rows.filter(x => isDone(x.imgStatus)).length;
   const totVidDone = rows.filter(x => x.vidMT>0 && isDone(x.vidStatus)).reduce((a,x)=>a+x.vidMT,0);
-  const totKpiV = rows.reduce((a,x)=>a+x.kpiView,0);
-  const totActV = rows.reduce((a,x)=>a+x.actualView,0);
+  const totKpiImg = rows.reduce((a,x)=>a+getKpiImg(x),0);
+  const totKpiVid = rows.reduce((a,x)=>a+getKpiVid(x),0);
+  const totActImg = rows.reduce((a,x)=>a+getActImg(x),0);
+  const totActVid = rows.reduce((a,x)=>a+getActVid(x),0);
+  const totKpiV = rows.reduce((a,x)=>a+getTotKpiV(x),0);
+  const totActV = rows.reduce((a,x)=>a+getTotActV(x),0);
   const totPView = totKpiV ? Math.round(totActV/totKpiV*1000)/10 : 0;
   const summaryRow = `<tr class="total-row">
     <td colspan="2" style="color:#fbbf24;font-size:13px">★ TỔNG CỘNG (${rows.length} MÃ) — ${periodLbl} <div class="muted" style="color:#cbd5e1;font-weight:500">NS Ảnh: ${fmtVND(totImgB)} • NS Video: ${fmtVND(totVidB)}</div></td>
@@ -501,15 +524,17 @@ function renderTable() {
     <td><span class="muted">${rows.filter(x=>x.link).length}/${rows.length} link</span></td>
     <td><span class="chip chip-ok">${totImgDone}/${totImg} xong</span></td>
     <td><span class="chip chip-ok">${totVidDone}/${totVid} xong</span></td>
-    <td style="white-space:nowrap">${rows.some(x=>x.channel) ? 'Đang cập nhật' : '—'}</td>
-    <td class="num">${totKpiV ? fmtNum(totKpiV) : '—'}</td>
-    <td class="num" style="color:#38bdf8">${fmtNum(totActV)}</td>
+    <td style="white-space:nowrap"><span class="ch-badge ch-tt">TikTok</span><span class="ch-badge ch-fb">FB</span></td>
+    <td class="num"><div class="two-line"><span class="lbl">Ảnh:</span>${totKpiImg?fmtNum(totKpiImg):'0'}<br><span class="lbl">Video:</span>${totKpiVid?fmtNum(totKpiVid):'0'}</div></td>
+    <td class="num" style="color:#38bdf8"><div class="two-line"><span class="lbl">Ảnh:</span>${fmtNum(totActImg)}<br><span class="lbl">Video:</span>${fmtNum(totActVid)}</div></td>
     <td style="white-space:nowrap"><span class="mini-bar"><span class="mini-fill" style="width:${Math.min(100,totPView)}%;background:${barColor(totPView)}"></span></span><b>${totPView}%</b></td>
     <td style="color:#fbbf24">${fmtShort(totRevMT)}</td>
   </tr>`;
   tb.innerHTML = summaryRow + rows.map(x => {
     const pRev = x.revMT ? Math.round(x.revPeriod/x.revMT*1000)/10 : 0;
-    const pView = x.kpiView ? Math.round(x.actualView/x.kpiView*1000)/10 : 0;
+    const xKpiImg = getKpiImg(x), xKpiVid = getKpiVid(x), xActImg = getActImg(x), xActVid = getActVid(x);
+    const xTotKpi = getTotKpiV(x), xTotAct = getTotActV(x);
+    const pView = xTotKpi ? Math.round(xTotAct/xTotKpi*1000)/10 : 0;
     const isSun = /(CN)/i.test(x.date);
     const displayDate = STATE.view === 'day'
       ? (STATE.daily[STATE.dayIdx]?.date || '01/01/2027')
@@ -525,9 +550,9 @@ function renderTable() {
       <td>${x.link ? `<a class="link-btn" href="${x.link}" target="_blank">▶ Xem bài</a>` : '<span class="muted">Chờ link</span>'}</td>
       <td>${statusChip(x.imgStatus)}</td>
       <td>${statusChip(x.vidStatus)}</td>
-      <td style="white-space:nowrap">${x.channel||'—'}</td>
-      <td class="num">${x.kpiView ? fmtNum(x.kpiView) : '—'}</td>
-      <td class="num" style="color:${x.actualView>0?'#38bdf8':'#64748b'};font-weight:700">${fmtNum(x.actualView)}</td>
+      <td>${renderChannelCell(x)}</td>
+      <td class="num"><div class="two-line"><span class="lbl">Ảnh:</span>${xKpiImg?fmtNum(xKpiImg):'—'}<br><span class="lbl">Video:</span>${xKpiVid?fmtNum(xKpiVid):'—'}</div></td>
+      <td class="num" style="color:${xTotAct>0?'#38bdf8':'#64748b'};font-weight:700"><div class="two-line"><span class="lbl">Ảnh:</span>${fmtNum(xActImg)}<br><span class="lbl">Video:</span>${fmtNum(xActVid)}</div></td>
       <td style="white-space:nowrap"><span class="mini-bar"><span class="mini-fill" style="width:${Math.min(100,pView)}%;background:${barColor(pView)}"></span></span><b>${pView}%</b></td>
       <td class="muted" style="max-width:160px">${x.note||'—'}</td>
     </tr>`;
