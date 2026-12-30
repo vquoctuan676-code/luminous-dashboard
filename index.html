@@ -476,7 +476,7 @@ function renderTable() {
   const revColHead = STATE.view === 'day' ? 'DT Ngày ' + (STATE.daily[STATE.dayIdx]?.date.slice(0,5)||'') : (STATE.view === 'week' && STATE.weekId > 0 ? 'DT Tuần ' + STATE.weekId : 'DT Thực đạt (Tháng)');
   document.getElementById('tableTitle').textContent = '🚀 Bảng Đủ 30 Mã Sản Phẩm — Đang lọc: ' + periodLbl;
   const col1Head = STATE.view === 'day' ? 'Ngày đang xem' : (STATE.view === 'week' && STATE.weekId > 0 ? 'Tuần đang xem' : 'Lịch lên bài');
-  th.innerHTML = `<tr><th>${col1Head}</th><th>Mã SP & Hạng mục</th><th class="num">Ảnh / Video</th><th class="num">Tổng NS SX</th><th class="num">DT Dự kiến</th><th class="num" style="color:#34d399">${revColHead}</th><th>% Tiến độ DT</th><th>TT Ảnh</th><th>TT Video</th><th>Kênh đăng</th><th class="num">View (TT/KPI)</th><th>% KPI View</th><th>Link bài</th><th>Ghi chú</th></tr>`;
+  th.innerHTML = `<tr><th>${col1Head}</th><th>Mã SP & Hạng mục</th><th class="num">Ảnh / Video</th><th class="num">Tổng NS SX</th><th class="num">DT Dự kiến</th><th class="num" style="color:#34d399">${revColHead}</th><th>% Tiến độ DT</th><th>TT Ảnh</th><th>TT Video</th><th>Kênh đăng</th><th class="num">KPI View</th><th class="num" style="color:#38bdf8">View thực tế</th><th>% KPI View</th><th>Link bài</th><th>Ghi chú</th></tr>`;
   const rows = baseRows.filter(x => (STATE.filter==='ALL' || x.group===STATE.filter) && (x.date+' '+x.product+' '+x.group+' '+x.channel+' '+x.note).toLowerCase().includes(STATE.search));
   const totImg = rows.reduce((a,x)=>a+x.imgMT,0);
   const totVid = rows.reduce((a,x)=>a+x.vidMT,0);
@@ -501,7 +501,8 @@ function renderTable() {
     <td><span class="chip chip-ok">${totImgDone}/${totImg} xong</span></td>
     <td><span class="chip chip-ok">${totVidDone}/${totVid} xong</span></td>
     <td style="white-space:nowrap">FB / TikTok</td>
-    <td class="num">${fmtNum(totActV)} / ${totKpiV ? fmtNum(totKpiV) : '0'}</td>
+    <td class="num">${fmtNum(totKpiV)}</td>
+    <td class="num" style="color:#38bdf8">${fmtNum(totActV)}</td>
     <td style="white-space:nowrap"><span class="mini-bar"><span class="mini-fill" style="width:${Math.min(100,totPView)}%;background:${barColor(totPView)}"></span></span><b>${totPView}%</b></td>
     <td>—</td>
     <td style="color:#fbbf24">${fmtShort(totRevMT)}</td>
@@ -524,7 +525,8 @@ function renderTable() {
       <td>${statusChip(x.imgStatus)}</td>
       <td>${statusChip(x.vidStatus)}</td>
       <td style="white-space:nowrap">${x.channel||'—'}</td>
-      <td class="num">${fmtNum(x.actualView)} / ${x.kpiView ? fmtNum(x.kpiView) : '—'}</td>
+      <td class="num">${x.kpiView ? fmtNum(x.kpiView) : '0'}</td>
+      <td class="num" style="color:${x.actualView>0?'#38bdf8':'#64748b'};font-weight:700">${fmtNum(x.actualView)}</td>
       <td style="white-space:nowrap"><span class="mini-bar"><span class="mini-fill" style="width:${Math.min(100,pView)}%;background:${barColor(pView)}"></span></span><b>${pView}%</b></td>
       <td>${x.link ? `<a class="link-btn" href="${x.link}" target="_blank">▶ Xem bài</a>` : '<span class="muted">Chờ link</span>'}</td>
       <td class="muted" style="max-width:160px">${x.note||'—'}</td>
