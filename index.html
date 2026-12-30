@@ -275,7 +275,7 @@ function getMetrics(x) {
 }
 function fmtCellByChannel(ttI, ttV, fbI, fbV, dashIfZero) {
   const f = n => (dashIfZero && !n) ? '—' : fmtNum(n);
-  const ttBlock = `<span class="lbl-tt">TT Ảnh:</span>${f(ttI)}<br><span class="lbl-tt">TT Video:</span>${f(ttV)}`;
+  const ttBlock = `<span class="lbl-tt">TikTok Ảnh:</span>${f(ttI)}<br><span class="lbl-tt">TikTok Video:</span>${f(ttV)}`;
   const fbBlock = `<span class="lbl-fb">FB Ảnh:</span>${f(fbI)}<br><span class="lbl-fb">FB Video:</span>${f(fbV)}`;
   if (STATE.channelMode === 'TT') return `<div class="two-line">${ttBlock}</div>`;
   if (STATE.channelMode === 'FB') return `<div class="two-line">${fbBlock}</div>`;
