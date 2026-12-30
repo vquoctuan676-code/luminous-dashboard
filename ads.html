@@ -74,7 +74,7 @@
     }
     .day-select { border-radius: 10px; padding: 8px 12px; font-size: 13px; min-width: 240px; }
 
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 13px; margin-bottom: 18px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 18px; }
     .kpi-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 15px 17px; }
     .kpi-card .label { font-size: 11.5px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
     .kpi-card .val { font-size: 22px; font-weight: 800; margin: 6px 0 4px; color: #fff; }
@@ -327,13 +327,15 @@ function renderKPIs() {
   const cpAds = tot.revAds > 0 ? (tot.spend / tot.revAds * 100) : 0;
   const cpRoom = tot.revRoom > 0 ? (tot.spend / tot.revRoom * 100) : 0;
 
+  const cpColor = cpRoom === 0 ? '#94a3b8' : (cpRoom <= 15 ? '#10b981' : (cpRoom <= 30 ? '#f59e0b' : '#ef4444'));
   const cards = [
     { label: 'Tổng Chi Tiêu Ads', val: fmtVND(tot.spend), sub: getPeriodLabel(), color: '#f59e0b' },
     { label: 'Tổng Tin Nhắn', val: fmtNum(tot.mess), sub: 'Giá/mess TB: ' + fmtVND(cpm), color: '#3b82f6' },
     { label: 'Tổng Lượt Tiếp Cận', val: fmtNum(tot.reach), sub: STATE.campaigns.length + ' chiến dịch theo dõi', color: '#8b5cf6' },
     { label: 'SĐT / Đơn Chốt Ads', val: fmtNum(tot.orders) + ' đơn', sub: tot.mess ? 'Tỷ lệ chốt: ' + fmtPct(tot.orders/tot.mess*100) : 'Chờ dữ liệu T01', color: '#06b6d4' },
     { label: 'Doanh Số Ads', val: fmtShort(tot.revAds), sub: 'CP / DS Ads: ' + fmtPct(cpAds), color: '#10b981' },
-    { label: 'Doanh Số Cả Phòng', val: fmtShort(tot.revRoom), sub: 'CP / Tổng DS: ' + fmtPct(cpRoom), color: '#34d399' }
+    { label: 'Doanh Số Cả Phòng', val: fmtShort(tot.revRoom), sub: 'Tổng cả phòng Luminous', color: '#34d399' },
+    { label: 'Chi Phí / Tổng Doanh Số (%)', val: fmtPct(cpRoom), sub: 'Chi tiêu Ads / DS Cả Phòng', color: cpColor }
   ];
   document.getElementById('kpiGrid').innerHTML = cards.map(c => `
     <div class="kpi-card">
