@@ -475,7 +475,8 @@ function renderTable() {
   const periodLbl = getPeriodLabel();
   const revColHead = STATE.view === 'day' ? 'DT Ngày ' + (STATE.daily[STATE.dayIdx]?.date.slice(0,5)||'') : (STATE.view === 'week' && STATE.weekId > 0 ? 'DT Tuần ' + STATE.weekId : 'DT Thực đạt (Tháng)');
   document.getElementById('tableTitle').textContent = '🚀 Bảng Đủ 30 Mã Sản Phẩm — Đang lọc: ' + periodLbl;
-  th.innerHTML = `<tr><th>Lịch lên bài</th><th>Mã SP & Hạng mục</th><th class="num">Ảnh / Video</th><th class="num">Tổng NS SX</th><th class="num">DT Dự kiến</th><th class="num" style="color:#34d399">${revColHead}</th><th>% Tiến độ DT</th><th>TT Ảnh</th><th>TT Video</th><th>Kênh đăng</th><th class="num">View (TT/KPI)</th><th>% KPI View</th><th>Link bài</th><th>Ghi chú</th></tr>`;
+  const col1Head = STATE.view === 'day' ? 'Ngày đang xem' : (STATE.view === 'week' && STATE.weekId > 0 ? 'Tuần đang xem' : 'Lịch lên bài');
+  th.innerHTML = `<tr><th>${col1Head}</th><th>Mã SP & Hạng mục</th><th class="num">Ảnh / Video</th><th class="num">Tổng NS SX</th><th class="num">DT Dự kiến</th><th class="num" style="color:#34d399">${revColHead}</th><th>% Tiến độ DT</th><th>TT Ảnh</th><th>TT Video</th><th>Kênh đăng</th><th class="num">View (TT/KPI)</th><th>% KPI View</th><th>Link bài</th><th>Ghi chú</th></tr>`;
   const rows = baseRows.filter(x => (STATE.filter==='ALL' || x.group===STATE.filter) && (x.date+' '+x.product+' '+x.group+' '+x.channel+' '+x.note).toLowerCase().includes(STATE.search));
   const totImg = rows.reduce((a,x)=>a+x.imgMT,0);
   const totVid = rows.reduce((a,x)=>a+x.vidMT,0);
@@ -509,8 +510,11 @@ function renderTable() {
     const pRev = x.revMT ? Math.round(x.revPeriod/x.revMT*1000)/10 : 0;
     const pView = x.kpiView ? Math.round(x.actualView/x.kpiView*1000)/10 : 0;
     const isSun = /(CN)/i.test(x.date);
+    const displayDate = STATE.view === 'day'
+      ? (STATE.daily[STATE.dayIdx]?.date || '01/01/2027')
+      : (STATE.view === 'week' && STATE.weekId > 0 ? WEEKS.find(w=>w.id===STATE.weekId).name + ' (' + WEEKS.find(w=>w.id===STATE.weekId).range + ')' : x.date);
     return `<tr>
-      <td style="white-space:nowrap"><b class="${isSun?'sun':''}">${x.date}</b><div class="muted">STT ${x.stt} • ${x.group}</div></td>
+      <td style="white-space:nowrap"><b class="${STATE.view==='month'&&isSun?'sun':''}" style="${STATE.view!=='month'?'color:#38bdf8':''}">${displayDate}</b><div class="muted">STT ${x.stt} • ${x.group}</div></td>
       <td><b>${x.product}</b><div class="muted" style="max-width:210px">${x.desc}</div></td>
       <td class="num">${x.imgMT} bộ / ${x.vidMT} video</td>
       <td class="num">${fmtVND(x.totBudget)}</td>
