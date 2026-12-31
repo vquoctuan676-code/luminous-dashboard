@@ -623,19 +623,107 @@ function parseCSV(text) {
 }
 const toNum = s => Number(String(s||'0').replace(/[^\d]/g,'')) || 0;
 
+const SHEET_ID = '1n8Tfz-4L8376FsWeuUAonMKDSw8e7ZWP';
+const LIVE_SHEET_NAME = 'tháng 01-2027';
+
+function loadGoogleSheetLive(sheetName) {
+  return new Promise((resolve, reject) => {
+    const cbName = '__lumiGviz_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+    const script = document.createElement('script');
+    const timer = setTimeout(() => { cleanup(); reject(new Error('timeout')); }, 10000);
+    function cleanup() {
+      clearTimeout(timer);
+      delete window[cbName];
+      if (script.parentNode) script.parentNode.removeChild(script);
+    }
+    window[cbName] = resp => {
+      cleanup();
+      if (resp && resp.table && resp.table.rows) resolve(resp.table.rows);
+      else reject(new Error('bad_response'));
+    };
+    script.onerror = () => { cleanup(); reject(new Error('script_error')); };
+    script.src = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=responseHandler:${cbName}&sheet=${encodeURIComponent(sheetName)}&_t=${Date.now()}`;
+    document.head.appendChild(script);
+  });
+}
+
+function cellStr(c) {
+  if (!c) return '';
+  if (c.f !== undefined && c.f !== null && c.f !== '') return String(c.f).trim();
+  if (c.v !== undefined && c.v !== null) return String(c.v).trim();
+  return '';
+}
+function cellNum(c) {
+  if (!c) return 0;
+  if (typeof c.v === 'number') return c.v;
+  return toNum(cellStr(c));
+}
+
 async function refreshFromData() {
   const badge = document.getElementById('syncBadge');
-  badge.textContent = '⏳ Đang tải dữ liệu...';
+  badge.textContent = '⏳ Đang đồng bộ trực tiếp Google Sheets...';
+  // 1. Load static JSON first for instant display + daily breakdown
   try {
     const res = await fetch(DATA_URL + '?_t=' + Date.now(), { cache: 'no-store' });
     const d = await res.json();
     if (d.jan && d.jan.length) STATE.jan = d.jan;
     if (d.daily && d.daily.length) STATE.daily = d.daily;
     render();
-    badge.textContent = '● Cập nhật: ' + (d.updatedAt || new Date().toLocaleTimeString('vi-VN'));
+  } catch (_) {}
+
+  // 2. Fetch LIVE from Google Sheets via GViz JSONP (auto-updates whenever edited!)
+  try {
+    const rows = await loadGoogleSheetLive(LIVE_SHEET_NAME);
+    const liveJan = [];
+    for (const r of rows) {
+      const c = r.c || [];
+      const dt = cellStr(c[0]);
+      if (!/^\d{2}\/01\/2027/.test(dt)) continue;
+      const vidMT = cellNum(c[6]);
+      const rawLink = cellStr(c[13]);
+      liveJan.push({
+        date: dt,
+        stt: cellNum(c[1]) || (liveJan.length + 1),
+        group: cellStr(c[2]),
+        product: cellStr(c[3]).replace(/\s+/g, ' '),
+        desc: cellStr(c[4]).replace(/\s+/g, ' '),
+        imgMT: cellNum(c[5]),
+        vidMT,
+        imgBudget: cellNum(c[7]),
+        vidBudget: cellNum(c[8]),
+        totBudget: cellNum(c[9]),
+        revMT: cellNum(c[10]),
+        revTT: cellNum(c[11]),
+        link: /^https?:\/\//i.test(rawLink) ? rawLink : '',
+        imgStatus: cellStr(c[14]) || 'Chưa làm',
+        vidStatus: cellStr(c[15]) || (vidMT === 0 ? 'Không quay' : 'Chưa làm'),
+        channelTiktok: '',
+        channelFb: '',
+        ttKpiImg: cellNum(c[17]),
+        ttKpiVid: cellNum(c[18]),
+        ttActImg: cellNum(c[19]),
+        ttActVid: cellNum(c[20]),
+        ttReachImg: cellNum(c[21]),
+        ttReachVid: cellNum(c[22]),
+        fbKpiImg: cellNum(c[25]),
+        fbKpiVid: cellNum(c[26]),
+        fbActImg: cellNum(c[27]),
+        fbActVid: cellNum(c[28]),
+        fbReachImg: cellNum(c[29]),
+        fbReachVid: cellNum(c[30]),
+        note: cellStr(c[33])
+      });
+    }
+    if (liveJan.length >= 25) {
+      STATE.jan = liveJan;
+      render();
+      badge.textContent = '🟢 Live Sheets: ' + new Date().toLocaleTimeString('vi-VN');
+      return;
+    }
   } catch (e) {
-    badge.textContent = '● Dữ liệu chuẩn (Offline)';
+    console.warn('Live Sheets fallback to data.json:', e);
   }
+  badge.textContent = '● Cập nhật: ' + new Date().toLocaleTimeString('vi-VN');
 }
 
 render();
